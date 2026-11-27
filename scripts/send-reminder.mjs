@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 /**
- * Sends a cozy vintage Finnish morning reminder email for December 1–24.
+ * Sends a cozy vintage Finnish morning reminder email for December 1–24 at 07:00 EET.
  * Designed for GitHub Actions (.github/workflows/daily-reminder.yml).
  *
- * Supported providers:
- *   1. Resend (recommended, free tier): set RESEND_API_KEY + REMINDER_TO_EMAIL + REMINDER_FROM_EMAIL
- *   2. Webhook / custom endpoint (optional): set REMINDER_WEBHOOK_URL
+ * Supported providers (checked in order):
+ *   1. Gmail SMTP (recommended — no custom domain needed):
+ *        GMAIL_USER, GMAIL_APP_PASSWORD, REMINDER_TO_EMAIL, [REMINDER_BCC_EMAIL]
+ *   2. Resend API (requires verified domain to email external recipients):
+ *        RESEND_API_KEY, REMINDER_TO_EMAIL, [REMINDER_BCC_EMAIL], [REMINDER_FROM_EMAIL]
  *
- * Also set CALENDAR_URL to your GitHub Pages / Vercel URL.
+ * Optional:
+ *   CALENDAR_URL (defaults to https://marttiah.github.io/teekalenteri/)
+ *   FORCE_DAY (1..24 for manual test runs)
  */
 
 function getHelsinkiDateParts() {
@@ -86,6 +90,68 @@ function buildEmailHtml(day, calendarUrl) {
 </html>`;
 }
 
+function buildEmailText(day, calendarUrl) {
+  const line = DAILY_LINES[day - 1] || 'Päivän teeluukku on nyt avautunut!';
+  return [
+    `Teekalenteri · Joulukuun ${day}. päivä`,
+    '',
+    `Luukku ${day} on nyt auki!`,
+    line,
+    '',
+    `Etsi kultainen teepurkki numero ${day}, avaa päivän kuvitus ja käynnistä haudutusajastin:`,
+    calendarUrl,
+  ].join('\n');
+}
+
+async function sendViaGmail({ user, appPassword, to, bcc, subject, html, text }) {
+  const nodemailer = (await import('nodemailer')).default;
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: {
+      user,
+      pass: appPassword.replace(/\s+/g, ''),
+    },
+  });
+
+  const info = await transporter.sendMail({
+    from: `"Teekalenteri" <${user}>`,
+    to,
+    ...(bcc ? { bcc } : {}),
+    subject,
+    text,
+    html,
+  });
+  return info.messageId;
+}
+
+async function sendViaResend({ apiKey, from, to, bcc, subject, html, text }) {
+  const payload = {
+    from,
+    to: [to],
+    ...(bcc ? { bcc: [bcc] } : {}),
+    subject,
+    text,
+    html,
+  };
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Resend API virhe (${res.status}): ${body}`);
+  }
+  const data = await res.json();
+  return data.id;
+}
+
 async function main() {
   const overrideDay = process.env.FORCE_DAY ? Number(process.env.FORCE_DAY) : null;
   const { month, day: today } = getHelsinkiDateParts();
@@ -96,40 +162,53 @@ async function main() {
     return;
   }
 
-  const resendKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.REMINDER_TO_EMAIL;
-  const fromEmail = process.env.REMINDER_FROM_EMAIL || 'Teekalenteri <onboarding@resend.dev>';
-  const calendarUrl = process.env.CALENDAR_URL || 'https://marttiah.github.io/teekalenteri/';
+  const toEmail = (process.env.REMINDER_TO_EMAIL || '').trim();
+  const bccEmail = (process.env.REMINDER_BCC_EMAIL || '').trim();
+  const calendarUrl = (process.env.CALENDAR_URL || 'https://marttiah.github.io/teekalenteri/').trim();
 
-  if (!resendKey || !toEmail) {
-    console.log('Sähköpostimuistutus ei ole vielä käytössä (RESEND_API_KEY tai REMINDER_TO_EMAIL puuttuu GitHub Secrets -asetuksista). Ohitetaan.');
+  const gmailUser = (process.env.GMAIL_USER || '').trim();
+  const gmailPass = (process.env.GMAIL_APP_PASSWORD || '').trim();
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  const resendFrom = (process.env.REMINDER_FROM_EMAIL || 'Teekalenteri <onboarding@resend.dev>').trim();
+
+  if (!toEmail) {
+    console.log('Sähköpostimuistutus ei ole vielä käytössä (REMINDER_TO_EMAIL puuttuu GitHub Secrets -asetuksista). Ohitetaan.');
     return;
   }
 
   const subject = `☕ Luukku ${day} on nyt auki — päivän teehetki odottaa!`;
   const html = buildEmailHtml(day, calendarUrl);
+  const text = buildEmailText(day, calendarUrl);
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${resendKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: fromEmail,
-      to: [toEmail],
+  if (gmailUser && gmailPass) {
+    const msgId = await sendViaGmail({
+      user: gmailUser,
+      appPassword: gmailPass,
+      to: toEmail,
+      bcc: bccEmail,
       subject,
       html,
-    }),
-  });
-
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Resend API virhe (${res.status}): ${body}`);
+      text,
+    });
+    console.log(`Aamumuistutus lähetetty Gmaililla luukulle ${day}! (id: ${msgId})`);
+    return;
   }
 
-  const data = await res.json();
-  console.log(`Aamumuistutus lähetetty luukulle ${day}! (id: ${data.id})`);
+  if (resendKey) {
+    const msgId = await sendViaResend({
+      apiKey: resendKey,
+      from: resendFrom,
+      to: toEmail,
+      bcc: bccEmail,
+      subject,
+      html,
+      text,
+    });
+    console.log(`Aamumuistutus lähetetty Resendillä luukulle ${day}! (id: ${msgId})`);
+    return;
+  }
+
+  console.log('Sähköpostimuistutus odottaa tunnistetietoa (lisää GMAIL_APP_PASSWORD tai RESEND_API_KEY GitHub Secrets -asetuksiin). Ohitetaan.');
 }
 
 main().catch((err) => {

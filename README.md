@@ -32,14 +32,18 @@ npm run dev
 # Avaa selaimessa http://localhost:4173
 ```
 
-## Aamumuistutuksen käyttöönotto sähköpostilla (valinnainen)
+## Aamumuistutuksen käyttöönotto sähköpostilla (1.–24.12. klo 07.00)
 
-Ajastettu työnkulku (`.github/workflows/daily-reminder.yml`) on valmiina, mutta pysyy automaattisesti pois päältä kunnes lisäät GitHubin salaisuudet (**Settings → Secrets and variables → Actions**):
+Ajastettu työnkulku (`.github/workflows/daily-reminder.yml`) ajaa joka aamu **1.–24.12. klo 07.00 Suomen aikaa** (`05:00 UTC`). Sähköpostiosoitteet säilytetään yksityisesti GitHubin salaisuuksissa (**Settings → Secrets and variables → Actions**):
 
-1. Luo ilmainen tili osoitteessa [resend.com](https://resend.com) (ilmainen taso riittää reilusti).
-2. Lisää repositoryyn seuraavat **Repository secrets** -arvot:
-   - `RESEND_API_KEY`: Resend API -avain
+### Helpoin tapa: Gmail SMTP (ei vaadi omaa verkkotunnusta)
+1. Ota Google-tililläsi käyttöön 2-vaiheinen vahvistus (jos ei jo ole) ja luo **sovellussalasana** (App Password) osoitteessa [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) (nimi esim. `Teekalenteri`).
+2. Lisää repositoryn **Repository secrets** -asetuksiin:
+   - `GMAIL_USER`: Lähettäjän Gmail-osoite
+   - `GMAIL_APP_PASSWORD`: 16-merkkinen Google-sovellussalasana
    - `REMINDER_TO_EMAIL`: Vastaanottajan sähköpostiosoite
-   - `REMINDER_FROM_EMAIL`: *(valinnainen)* Esim. `Teekalenteri <onboarding@resend.dev>` tai oma verifioitu osoite
-   - `CALENDAR_URL`: Julkaistun kalenterisivun osoite (esim. `https://marttiah.github.io/teekalenteri/`)
-3. Voit testata lähetystä heti GitHubin **Actions → Aamumuistutus sähköpostilla → Run workflow** -painikkeesta (anna testiluukun numero kenttään `force_day`).
+   - `REMINDER_BCC_EMAIL`: *(valinnainen)* Piilokopion (BCC) osoite
+   - `CALENDAR_URL`: Julkaistun kalenterisivun osoite (`https://marttiah.github.io/teekalenteri/`)
+3. Testaa lähetys heti: **Actions → Aamumuistutus sähköpostilla (1.–24.12.) → Run workflow** ja syötä kenttään `force_day` esimerkiksi `1`.
+
+*(Halutessasi voit käyttää myös Resend-palvelua asettamalla `RESEND_API_KEY` ja `REMINDER_FROM_EMAIL` verifioidulla domainilla.)*

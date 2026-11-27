@@ -78,6 +78,10 @@
           <span class="preview-hint">Kaikki 24 luukkua avattavissa</span>
         </div>
         <div class="preview-controls">
+          <label class="preview-toggle">
+            <input type="checkbox" id="preview-gallery-cb" checked />
+            <span>Näytä kuvitukset ruudukossa</span>
+          </label>
           <label for="sim-date-select">Simuloi päivä:</label>
           <select id="sim-date-select">
             <option value="all">Kaikki 24 auki</option>
@@ -95,6 +99,7 @@
     </aside>
 
     <header class="site-header">
+      <div id="header-garland" class="header-garland" aria-hidden="true"></div>
       <div class="header-inner">
         <div class="brand-block">
           <p class="header-eyebrow">Théhuone, Helsinki · 24 peltipurkkia</p>
@@ -121,9 +126,15 @@
       <!-- Countdown / Today Callout -->
       <section id="today-banner" class="today-banner hidden" aria-live="polite"></section>
 
-      <!-- 24 Golden Tea Tins Grid -->
+      <!-- 24 Golden Tea Tins Collector's Board -->
       <section class="tins-section" aria-label="Joulukalenterin 24 luukkua">
-        <div id="doors-grid" class="doors-grid"></div>
+        <div class="collector-board">
+          <div class="board-corner tl" aria-hidden="true"></div>
+          <div class="board-corner tr" aria-hidden="true"></div>
+          <div class="board-corner bl" aria-hidden="true"></div>
+          <div class="board-corner br" aria-hidden="true"></div>
+          <div id="doors-grid" class="doors-grid"></div>
+        </div>
       </section>
     </main>
 

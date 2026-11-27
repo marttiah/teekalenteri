@@ -370,9 +370,21 @@ body::before {
 }
 .preview-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   color: var(--gold-200);
+}
+.preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--parchment-100);
+}
+.preview-toggle input {
+  accent-color: var(--gold-400);
 }
 .preview-controls select {
   background: var(--pine-900);
@@ -385,7 +397,13 @@ body::before {
 }
 
 .site-header {
-  padding: 36px 24px 18px;
+  padding: 18px 24px 16px;
+}
+.header-garland {
+  max-width: 920px;
+  margin: 0 auto 6px;
+  opacity: 0.96;
+  filter: drop-shadow(0 6px 16px rgba(6, 14, 10, 0.45));
 }
 .header-inner {
   max-width: 1180px;
@@ -395,7 +413,7 @@ body::before {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  padding-bottom: 24px;
+  padding-bottom: 22px;
   border-bottom: 1px solid rgba(201, 164, 92, 0.28);
 }
 
@@ -482,9 +500,9 @@ body::before {
 .calendar-main {
   flex: 1;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px 24px 48px;
+  padding: 18px 24px 48px;
 }
 
 .today-banner {
@@ -498,7 +516,7 @@ body::before {
   border: 1.5px solid var(--gold-400);
   border-radius: var(--radius-md);
   padding: 18px 24px;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
   box-shadow: 0 12px 32px rgba(6, 14, 10, 0.32);
 }
 .banner-eyebrow {
@@ -518,37 +536,72 @@ body::before {
   color: var(--ink-900);
 }
 
-/* 24 Golden Tea Tins Grid (6x4 on wide desktop, 4x6 on tablet, 3x8 / 2x12 on mobile) */
+/* Collector's Advent Calendar Board */
+.collector-board {
+  position: relative;
+  padding: 30px;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201, 164, 92, 0.08), transparent 70%),
+    rgba(13, 27, 20, 0.56);
+  border: 1px solid rgba(201, 164, 92, 0.36);
+  box-shadow:
+    0 24px 64px rgba(4, 10, 7, 0.45),
+    inset 0 0 0 1px rgba(241, 220, 163, 0.08);
+}
+
+@media (max-width: 680px) {
+  .collector-board { padding: 16px; border-radius: 16px; }
+}
+
+.board-corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.85;
+}
+.board-corner.tl { top: 4px; left: 4px; }
+.board-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.board-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.board-corner.br { bottom: 4px; right: 4px; transform: scale(-1); }
+
+@media (max-width: 680px) {
+  .board-corner { display: none; }
+}
+
+/* 24 Vintage Advent Windows Grid (3:4 portrait windows matching the vintage postcards!) */
 .doors-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 18px;
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   .doors-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
 }
-@media (max-width: 680px) {
+@media (max-width: 720px) {
   .doors-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
-@media (max-width: 420px) {
+@media (max-width: 460px) {
   .doors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 
 .door-tile {
   position: relative;
-  aspect-ratio: 1 / 1.06;
-  border-radius: 16px;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
   border: 1.5px solid rgba(201, 164, 92, 0.55);
   padding: 14px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   cursor: pointer;
   overflow: hidden;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
   text-align: center;
   font-family: inherit;
 }
@@ -561,24 +614,31 @@ body::before {
   pointer-events: none;
 }
 
+.door-motif {
+  position: relative;
+  z-index: 1;
+  opacity: 0.78;
+  margin-bottom: 2px;
+}
+
 /* Locked tin: deep frosted pine-velvet with muted antique gold */
 .door-tile.locked {
   background:
     radial-gradient(circle at 30% 20%, rgba(45, 84, 60, 0.45), transparent 65%),
     linear-gradient(155deg, #1b3227 0%, #12241b 100%);
-  color: rgba(226, 194, 125, 0.62);
+  color: rgba(226, 194, 125, 0.66);
   box-shadow: 0 6px 16px rgba(6, 14, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  border-color: rgba(201, 164, 92, 0.28);
+  border-color: rgba(201, 164, 92, 0.3);
 }
 .door-tile.locked:hover {
   transform: translateY(-2px);
-  border-color: rgba(201, 164, 92, 0.48);
+  border-color: rgba(201, 164, 92, 0.5);
 }
 
-/* Unlocked tin: brushed antique gold tea tin lid! */
+/* Unlocked unopened tin: brushed antique gold tea tin lid! */
 .door-tile.unlocked {
   background:
-    radial-gradient(circle at 25% 18%, rgba(255, 248, 224, 0.52), transparent 55%),
+    radial-gradient(circle at 25% 18%, rgba(255, 248, 224, 0.54), transparent 55%),
     linear-gradient(145deg, #e7cb88 0%, #cfa759 48%, #ae853d 100%);
   color: #261b0e;
   box-shadow: var(--shadow-tin);
@@ -588,20 +648,106 @@ body::before {
   color: #5a4016;
 }
 .door-tile.unlocked:hover {
-  transform: translateY(-5px) scale(1.015);
-  box-shadow: 0 16px 34px rgba(6, 14, 10, 0.55), 0 0 22px rgba(226, 194, 125, 0.28);
+  transform: translateY(-5px) scale(1.018);
+  box-shadow: 0 18px 36px rgba(6, 14, 10, 0.55), 0 0 24px rgba(226, 194, 125, 0.3);
 }
 
-/* Opened tin: warm cream vintage parchment inset */
-.door-tile.is-opened {
-  background:
-    radial-gradient(circle at 50% 15%, #fffcf4 0%, var(--parchment-100) 65%, var(--parchment-200) 100%);
-  color: var(--pine-900);
-  border-color: var(--gold-400);
-  box-shadow: 0 10px 26px rgba(6, 14, 10, 0.42), inset 0 0 0 2px rgba(201, 164, 92, 0.28);
+/* Opened / Illustrated Advent Window — reveals the full 3:4 vintage postcard! */
+.door-tile.has-art {
+  padding: 0;
+  background: var(--parchment-200);
+  border: 2px solid var(--gold-400);
+  box-shadow: 0 12px 28px rgba(6, 14, 10, 0.48);
 }
-.door-tile.is-opened .door-filigree {
-  color: var(--gold-500);
+.tile-art-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--parchment-200);
+}
+.tile-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile-art-img.loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+.door-tile.has-art:hover .tile-art-img.loaded {
+  transform: scale(1.045);
+}
+
+.tile-day-seal {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(21, 40, 31, 0.88);
+  border: 1px solid var(--gold-300);
+  color: var(--parchment-50);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+}
+
+.tile-today-ribbon {
+  position: absolute;
+  top: 9px;
+  right: 8px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--wax-600);
+  border: 1px solid var(--gold-300);
+  color: var(--parchment-50);
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+}
+
+.tile-art-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 22px 8px 8px;
+  background: linear-gradient(180deg, transparent 0%, rgba(14, 28, 21, 0.82) 48%, rgba(14, 28, 21, 0.94) 100%);
+  color: var(--parchment-50);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.tile-art-name {
+  font-family: var(--font-editorial);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.18;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tile-art-stars {
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: var(--gold-300);
 }
 
 /* Today's door: subtle candlelight warm halo */
@@ -618,7 +764,7 @@ body::before {
   position: relative;
   z-index: 1;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3.6vw, 2.85rem);
+  font-size: clamp(2.15rem, 3.6vw, 2.95rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: 0.02em;
@@ -650,39 +796,6 @@ body::before {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-.door-tea-peek {
-  position: relative;
-  z-index: 1;
-  max-width: 92%;
-  font-family: var(--font-editorial);
-  font-size: 0.78rem;
-  line-height: 1.2;
-  color: var(--ink-700);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.door-stars {
-  position: relative;
-  z-index: 1;
-  font-size: 0.82rem;
-  letter-spacing: 1px;
-  color: var(--gold-600);
-}
-
-.door-liquor-dot {
-  position: absolute;
-  top: 13px;
-  right: 13px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 252, 240, 0.9);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 .door-lock-seal {
@@ -1458,6 +1571,20 @@ body::before {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+.journal-thumb {
+  width: 42px;
+  height: 56px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--gold-400);
+  background: var(--parchment-200);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.journal-thumb.loaded {
+  opacity: 1;
 }
 .journal-day-badge {
   font-family: var(--font-ui);

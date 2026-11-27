@@ -1,5 +1,12 @@
 import { TeaVault } from './crypto.js';
-import { SPRUCE_CREST_SVG, DOOR_FILIGREE_SVG, initAmbientSnow } from './ornaments.js';
+import {
+  SPRUCE_CREST_SVG,
+  HEADER_GARLAND_SVG,
+  CORNER_FLOURISH_SVG,
+  DOOR_FILIGREE_SVG,
+  getDoorMotifSvg,
+  initAmbientSnow,
+} from './ornaments.js';
 import { BrewTimer } from './timer.js';
 import {
   IMPRESSION_OPTIONS,
@@ -29,6 +36,7 @@ const vault = new TeaVault();
 const state = {
   mode: 'calendar', // 'calendar' | 'preview'
   simDate: 'all', // preview only: 'all' | 'pre' | '1'..'24'
+  previewGallery: true,
   teasData: null,
   teasByDay: new Map(),
   activeDay: null,
@@ -42,6 +50,7 @@ const els = {
   snowCanvas: document.getElementById('snow-canvas'),
   lockView: document.getElementById('lock-view'),
   lockCrest: document.getElementById('lock-crest'),
+  headerGarland: document.getElementById('header-garland'),
   unlockForm: document.getElementById('unlock-form'),
   pwInput: document.getElementById('password-input'),
   togglePwBtn: document.getElementById('toggle-pw-btn'),
@@ -52,6 +61,7 @@ const els = {
 
   calendarView: document.getElementById('calendar-view'),
   previewBar: document.getElementById('preview-bar'),
+  previewGalleryCb: document.getElementById('preview-gallery-cb'),
   simDateSelect: document.getElementById('sim-date-select'),
   calendarHeading: document.getElementById('calendar-heading'),
   calendarStatusLine: document.getElementById('calendar-status-line'),
@@ -288,11 +298,14 @@ function renderDoorsGrid() {
 
   els.doorsGrid.innerHTML = '';
 
+  const showPreviewArt = state.mode === 'preview' && state.previewGallery;
+
   order.forEach((day) => {
     const tea = state.teasByDay.get(day);
     const unlocked = isDoorUnlocked(day);
     const isToday = win.todayDoor === day;
     const isOpened = opened.has(day) && unlocked;
+    const showArtOnTile = unlocked && (isOpened || showPreviewArt);
     const entry = journal[String(day)];
 
     const btn = document.createElement('button');
@@ -303,42 +316,66 @@ function renderDoorsGrid() {
     if (unlocked) btn.classList.add('unlocked');
     if (isToday) btn.classList.add('is-today');
     if (isOpened) btn.classList.add('is-opened');
+    if (showArtOnTile) btn.classList.add('has-art');
 
-    let statusHtml = '';
-    if (!unlocked) {
-      statusHtml = `<span class="door-meta">Avautuu ${day}.12.</span>`;
-    } else if (entry && entry.rating > 0) {
-      const stars = '★'.repeat(entry.rating) + '☆'.repeat(5 - entry.rating);
-      statusHtml = `<span class="door-stars" aria-label="${entry.rating} tähteä">${stars}</span>`;
-    } else if (isOpened && tea) {
-      statusHtml = `<span class="door-tea-peek">${tea.name}</span>`;
-    } else if (isToday) {
-      statusHtml = `<span class="door-today-pill">Tänään</span>`;
+    if (showArtOnTile && tea) {
+      const starsHtml =
+        entry && entry.rating > 0
+          ? `<span class="tile-art-stars" aria-label="${entry.rating} tähteä">${'★'.repeat(entry.rating)}</span>`
+          : '';
+      const todayBadge = isToday ? `<span class="tile-today-ribbon">Tänään</span>` : '';
+
+      btn.innerHTML = `
+        <div class="tile-art-wrap">
+          <img class="tile-art-img" alt="" loading="lazy" />
+        </div>
+        <span class="tile-day-seal">${day}</span>
+        ${todayBadge}
+        <div class="tile-art-footer">
+          <span class="tile-art-name">${tea.name}</span>
+          ${starsHtml}
+        </div>
+      `;
+
+      const imgEl = btn.querySelector('.tile-art-img');
+      vault
+        .getDayImageUrl(day)
+        .then((url) => {
+          if (imgEl.isConnected) {
+            imgEl.src = url;
+            imgEl.classList.add('loaded');
+          }
+        })
+        .catch(() => {
+          btn.classList.remove('has-art');
+        });
     } else {
-      statusHtml = `<span class="door-meta ready">Avaa luukku</span>`;
-    }
+      let statusHtml = '';
+      if (!unlocked) {
+        statusHtml = `<span class="door-meta">Avautuu ${day}.12.</span>`;
+      } else if (isToday) {
+        statusHtml = `<span class="door-today-pill">Tänään</span>`;
+      } else {
+        statusHtml = `<span class="door-meta ready">Avaa luukku</span>`;
+      }
 
-    const swatchHtml =
-      isOpened && tea
-        ? `<span class="door-liquor-dot" style="background:${tea.liquorColor}" title="${tea.liquorName}"></span>`
+      const lockIconHtml = !unlocked
+        ? `<span class="door-lock-seal" aria-hidden="true">❖</span>`
         : '';
 
-    const lockIconHtml = !unlocked
-      ? `<span class="door-lock-seal" aria-hidden="true">❖</span>`
-      : '';
-
-    btn.innerHTML = `
-      ${DOOR_FILIGREE_SVG}
-      ${swatchHtml}
-      ${lockIconHtml}
-      <span class="door-num">${day}</span>
-      ${statusHtml}
-    `;
+      btn.innerHTML = `
+        ${DOOR_FILIGREE_SVG}
+        ${lockIconHtml}
+        ${getDoorMotifSvg(day)}
+        <span class="door-num">${day}</span>
+        ${statusHtml}
+      `;
+    }
 
     btn.setAttribute(
       'aria-label',
       unlocked
-        ? `Luukku ${day}${isOpened && tea ? `, ${tea.name}` : ', avattavissa'}`
+        ? `Luukku ${day}${showArtOnTile && tea ? `, ${tea.name}` : ', avattavissa'}`
         : `Luukku ${day}, lukittu ${day}. joulukuuta asti`
     );
 
@@ -554,6 +591,7 @@ function renderJournalModal() {
     card.innerHTML = `
       <div class="journal-row-head">
         <div class="journal-row-title">
+          <img class="journal-thumb" alt="" loading="lazy" />
           <span class="journal-day-badge">${day}.12.</span>
           <span class="liquor-swatch small" style="background:${tea.liquorColor}"></span>
           <div>
@@ -569,6 +607,16 @@ function renderJournalModal() {
       ${tagsHtml}
       ${notesHtml}
     `;
+    const thumbEl = card.querySelector('.journal-thumb');
+    vault
+      .getDayImageUrl(day)
+      .then((url) => {
+        if (thumbEl.isConnected) {
+          thumbEl.src = url;
+          thumbEl.classList.add('loaded');
+        }
+      })
+      .catch(() => thumbEl.remove());
     card.querySelector('.link-open-day').addEventListener('click', () => {
       closeJournalModal();
       openDayModal(day);
@@ -648,6 +696,10 @@ function lockCalendar() {
 
 function wireEvents() {
   els.lockCrest.innerHTML = SPRUCE_CREST_SVG;
+  if (els.headerGarland) els.headerGarland.innerHTML = HEADER_GARLAND_SVG;
+  document.querySelectorAll('.board-corner').forEach((el) => {
+    el.innerHTML = CORNER_FLOURISH_SVG;
+  });
   initAmbientSnow(els.snowCanvas);
 
   els.togglePwBtn.addEventListener('click', () => {
@@ -660,6 +712,13 @@ function wireEvents() {
     e.preventDefault();
     handleUnlock(els.pwInput.value, els.rememberCb.checked);
   });
+
+  if (els.previewGalleryCb) {
+    els.previewGalleryCb.addEventListener('change', () => {
+      state.previewGallery = els.previewGalleryCb.checked;
+      renderDoorsGrid();
+    });
+  }
 
   els.simDateSelect.addEventListener('change', () => {
     state.simDate = els.simDateSelect.value;

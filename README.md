@@ -8,7 +8,8 @@ Interaktiivinen joulukalenterinettisivu kumppaniksi **Théhuoneen (Helsinki)** 2
   - **Kalenterisalasana**: Avaa kalenterin normaalitilassa, jossa luukut 1–24 avautuvat Suomen ajassa (`Europe/Helsinki`) 1.–24.12.
   - **Esikatselusalasana**: Avaa esikatselutilan, jossa kaikki 24 luukkua ovat heti avattavissa ja mukana on päivämääräsimulaattori.
 - **Teekohtainen haudutusajastin**: Automaattinen veden lämpötila, haudutusaika, pikavalinnat, uudelleenhaudutusvinkit ja lempeä Web Audio -teekello.
-- **Makupäiväkirja & tähtiarviointi**: 1–5 tähden arviointi, pikatunnelmat, muistiinpanot, suodatus, tulostettava muistokirja sekä JSON-varmuuskopiointi.
+- **Makupäiväkirja & tähtiarviointi**: 1–5 tähden arviointi, pikatunnelmat, muistiinpanot, suodatus sekä JSON-varmuuskopiointi.
+- **Joulun Teekirja (PDF) & Théhuoneen teesuositukset**: Luo suoraan selaimesta koko sivuston vintage-teeman mukainen ~30-sivuinen A4-muistokirja (PDF), jossa on kansisivu, 24 kuvituksen galleria, makuprofiili, jokaiselle teelle oma täysikokoinen kuvitettu sivu arvioineen sekä 8 henkilökohtaista teesuositusta Théhuoneen valikoimasta omien arvostelujen perusteella. Tukee myös varmuuskopion (`.json`) tuontia.
 - **Valinnainen päivittäinen aamumuistutus sähköpostilla**: GitHub Actions -ajastus 1.–24.12. klo 07:00 Suomen aikaa.
 
 ---

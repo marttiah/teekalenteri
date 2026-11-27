@@ -18,6 +18,7 @@ import {
   exportJournalJson,
   importJournalJson,
 } from './journal.js';
+import { TeaBookStudio } from './book-pdf.js';
 
 const REMEMBER_PW_KEY = 'teekalenteri_remembered_pw_v1';
 const SEQUENTIAL_ORDER = Array.from({ length: 24 }, (_, i) => i + 1);
@@ -56,6 +57,7 @@ const els = {
   calendarHeading: document.getElementById('calendar-heading'),
   calendarStatusLine: document.getElementById('calendar-status-line'),
   openJournalBtn: document.getElementById('open-journal-btn'),
+  openBookBtn: document.getElementById('open-book-btn'),
   journalCountBadge: document.getElementById('journal-count-badge'),
   lockNowBtn: document.getElementById('lock-now-btn'),
   todayBanner: document.getElementById('today-banner'),
@@ -255,9 +257,14 @@ function renderTodayBanner() {
     els.todayBanner.innerHTML = `
       <div class="banner-content">
         <span class="banner-eyebrow">Hyvää joulua & talven teehetkiä</span>
-        <p class="banner-text">Kaikki 24 teetarinaa, kuvitusta ja omat makumuistosi säilyvät täällä avoimena teekirjana.</p>
+        <p class="banner-text">Kaikki 24 teetarinaa, kuvitusta ja omat makumuistosi säilyvät täällä — voit myös tallentaa koko teekirjan ja teesuositukset PDF-tiedostoksi!</p>
       </div>
+      <button type="button" id="banner-open-book-btn" class="wax-seal-btn compact">
+        📖 Luo joulun Teekirja (PDF)
+      </button>
     `;
+    const btn = document.getElementById('banner-open-book-btn');
+    if (btn) btn.addEventListener('click', () => bookStudio.open());
     return;
   }
 
@@ -661,10 +668,25 @@ async function handleUnlock(password, remember) {
   }
 }
 
+const bookStudio = new TeaBookStudio({
+  vault,
+  getTeasData: () => state.teasData,
+  getJournal: () => loadJournal(),
+  isDoorUnlocked: (day) => isDoorUnlocked(day),
+  onImportJournal: (txt) => {
+    importJournalJson(txt);
+    renderDoorsGrid();
+    updateJournalCountBadge();
+  },
+  showToast,
+});
+
 function lockCalendar() {
   brewTimer.stop();
   closeDayModal();
   closeJournalModal();
+  bookStudio.close();
+  bookStudio.imageUrls.clear();
   vault.lock();
   localStorage.removeItem(REMEMBER_PW_KEY);
   state.teasData = null;
@@ -710,6 +732,10 @@ function wireEvents() {
   });
 
   els.lockNowBtn.addEventListener('click', lockCalendar);
+
+  if (els.openBookBtn) {
+    els.openBookBtn.addEventListener('click', () => bookStudio.open());
+  }
 
   // Day modal
   els.modalCloseBtn.addEventListener('click', closeDayModal);
@@ -797,13 +823,18 @@ function wireEvents() {
     }
   });
 
-  els.printJournalBtn.addEventListener('click', () => window.print());
+  els.printJournalBtn.addEventListener('click', () => {
+    closeJournalModal();
+    bookStudio.open();
+  });
 
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (!els.lightbox.classList.contains('hidden')) {
         els.lightbox.classList.add('hidden');
+      } else if (bookStudio.isOpen) {
+        bookStudio.close();
       } else if (!els.dayModal.classList.contains('hidden')) {
         closeDayModal();
       } else if (!els.journalModal.classList.contains('hidden')) {

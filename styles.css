@@ -1719,13 +1719,1566 @@ body::before {
   to { transform: rotate(360deg); }
 }
 
-/* Printable Tasting Journal Keepsake */
+/* ==========================================================================
+   HEADER BOOK CTA BUTTON
+   ========================================================================== */
+
+.book-cta-btn {
+  background: linear-gradient(135deg, rgba(139, 38, 53, 0.85) 0%, rgba(110, 27, 40, 0.92) 100%);
+  border-color: var(--gold-300);
+  color: var(--parchment-50);
+  box-shadow: 0 4px 14px rgba(110, 27, 40, 0.35);
+}
+.book-cta-btn:hover {
+  background: linear-gradient(135deg, rgba(166, 51, 68, 0.94) 0%, rgba(139, 38, 53, 0.96) 100%);
+  border-color: var(--gold-200);
+}
+
+/* ==========================================================================
+   CHRISTMAS TEA BOOK (PDF) STUDIO MODAL
+   ========================================================================== */
+
+.book-studio-shell {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  height: min(92vh, 920px);
+  margin: auto 0;
+  flex-shrink: 0;
+  background: var(--parchment-100);
+  color: var(--ink-900);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold-400);
+  overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+  animation: fadeRise 0.26s ease both;
+}
+
+.book-studio-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  height: 100%;
+}
+
+@media (max-width: 920px) {
+  .book-studio-shell {
+    height: auto;
+    margin: 0;
+    overflow: visible;
+  }
+  .book-studio-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+.book-studio-sidebar {
+  background: linear-gradient(180deg, var(--parchment-50) 0%, var(--parchment-100) 100%);
+  border-right: 1.5px solid var(--parchment-300);
+  padding: 24px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.book-studio-title {
+  font-size: 2rem;
+  padding-right: 28px;
+}
+
+.book-studio-desc {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink-700);
+}
+
+.book-controls-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.book-field label {
+  font-family: var(--font-ui);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+}
+.book-field input,
+.book-field textarea,
+.book-field select {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.25px solid var(--parchment-300);
+  background: #fffef9;
+  font-family: var(--font-ui);
+  font-size: 0.83rem;
+  color: var(--ink-900);
+  outline: none;
+}
+.book-field textarea {
+  font-family: var(--font-editorial);
+  font-size: 0.88rem;
+  line-height: 1.42;
+  resize: vertical;
+}
+.book-field input:focus,
+.book-field textarea:focus,
+.book-field select:focus {
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.2);
+}
+
+.book-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 2px;
+}
+.book-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-900);
+  cursor: pointer;
+  user-select: none;
+}
+.book-check-row input {
+  accent-color: var(--pine-700);
+  width: 15px;
+  height: 15px;
+}
+.book-check-row.demo-row {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(201, 164, 92, 0.16);
+  border: 1px dashed var(--gold-500);
+  color: var(--pine-900);
+  font-weight: 500;
+}
+
+.book-unlock-notice {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(29, 55, 43, 0.08);
+  border: 1px solid rgba(29, 55, 43, 0.2);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--pine-800);
+}
+
+.book-import-row {
+  padding-top: 2px;
+}
+.import-label.full-width {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.book-studio-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--parchment-300);
+}
+
+.book-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+}
+.book-page-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--pine-800);
+  color: var(--gold-200);
+  font-weight: 600;
+}
+.book-theme-pill {
+  color: var(--gold-600);
+  font-weight: 600;
+}
+
+.book-print-btn {
+  width: 100%;
+  margin-top: 0;
+  padding: 13px 20px;
+}
+
+.book-print-tip {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.71rem;
+  line-height: 1.45;
+  color: var(--ink-500);
+}
+
+/* Preview Viewport (Right Pane) */
+.book-preview-viewport {
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(201, 164, 92, 0.12), transparent 65%),
+    linear-gradient(180deg, #101f18 0%, #162b21 55%, #0c1812 100%);
+  padding: 26px 18px 36px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 920px) {
+  .book-preview-viewport {
+    min-height: 520px;
+  }
+}
+
+.book-loader {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--parchment-100);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  text-align: center;
+  max-width: 300px;
+}
+.book-progress-track {
+  width: 240px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(247, 240, 224, 0.16);
+  overflow: hidden;
+  border: 1px solid rgba(201, 164, 92, 0.35);
+}
+.book-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-200));
+  transition: width 0.18s ease;
+}
+
+.book-preview-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.book-preview-stage .book-page {
+  transform: scale(var(--book-preview-scale, 0.72));
+  transform-origin: top left;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(201, 164, 92, 0.35);
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   PRINTABLE A4 BOOK PAGES — Vintage Nordic Botanical Design System
+   Shared between live scaled preview AND @media print!
+   ========================================================================== */
+
+.book-print-root {
+  display: none;
+}
+
+.book-page {
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--font-editorial);
+  color: var(--ink-900);
+  background: var(--parchment-100);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- Cover & Back Cover (Deep Pine & Gold) ---------- */
+.book-cover {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 18%, rgba(201, 164, 92, 0.18), transparent 62%),
+    radial-gradient(ellipse 65% 45% at 20% 88%, rgba(40, 75, 59, 0.45), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 90%, rgba(139, 38, 53, 0.18), transparent 55%),
+    linear-gradient(165deg, #162c22 0%, #12231b 52%, #0c1812 100%);
+  color: var(--parchment-50);
+  padding: 13mm;
+  display: flex;
+}
+
+.book-cover-frame {
+  position: relative;
+  flex: 1;
+  border: 1.6px solid var(--gold-400);
+  border-radius: 4mm;
+  box-shadow: inset 0 0 0 2.5mm rgba(14, 28, 21, 0.45), inset 0 0 0 3mm rgba(201, 164, 92, 0.42);
+  padding: 16mm 14mm 14mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.book-corner {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.book-corner.tl { top: 2.5mm; left: 2.5mm; }
+.book-corner.tr { top: 2.5mm; right: 2.5mm; transform: scaleX(-1); }
+.book-corner.bl { bottom: 2.5mm; left: 2.5mm; transform: scaleY(-1); }
+.book-corner.br { bottom: 2.5mm; right: 2.5mm; transform: scale(-1); }
+
+.book-cover-inner,
+.book-back-inner {
+  width: 100%;
+  max-width: 146mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.book-demo-pill {
+  margin-bottom: 5mm;
+  padding: 1.5mm 4.5mm;
+  border-radius: 999px;
+  background: rgba(139, 38, 53, 0.88);
+  border: 1px solid var(--gold-300);
+  font-family: var(--font-ui);
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--parchment-50);
+}
+
+.book-cover-crest svg {
+  width: 72mm;
+  height: auto;
+  margin-bottom: 6mm;
+}
+
+.book-cover-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin: 0 0 4mm;
+}
+
+.book-cover-title {
+  font-family: var(--font-display);
+  font-size: 46pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--parchment-50);
+  margin: 0 0 3mm;
+  line-height: 1.02;
+}
+
+.book-cover-subtitle {
+  font-family: var(--font-editorial);
+  font-size: 13pt;
+  font-style: italic;
+  color: rgba(247, 240, 224, 0.85);
+  margin: 0;
+  line-height: 1.45;
+  max-width: 120mm;
+}
+
+.book-gold-divider {
+  width: 78mm;
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  margin: 10mm 0;
+  color: var(--gold-300);
+  font-size: 10pt;
+}
+.book-gold-divider::before,
+.book-gold-divider::after {
+  content: '';
+  flex: 1;
+  height: 0.8px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+}
+
+.book-dedication-plaque {
+  width: 100%;
+  max-width: 130mm;
+  background: radial-gradient(circle at 50% 0%, #fffdf6 0%, var(--parchment-100) 68%, var(--parchment-200) 100%);
+  color: var(--ink-900);
+  border: 1.5px solid var(--gold-400);
+  border-radius: 3.5mm;
+  padding: 9mm 11mm 8.5mm;
+  box-shadow: 0 6mm 16mm rgba(0, 0, 0, 0.35), inset 0 0 0 2mm var(--parchment-100), inset 0 0 0 2.5mm rgba(201, 164, 92, 0.55);
+}
+
+.book-plaque-eyebrow {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wax-600);
+  margin-bottom: 2mm;
+}
+
+.book-plaque-recipient {
+  font-family: var(--font-display);
+  font-size: 28pt;
+  font-weight: 600;
+  color: var(--pine-900);
+  margin: 0 0 3.5mm;
+  line-height: 1.05;
+}
+
+.book-plaque-text {
+  margin: 0;
+  font-size: 10.5pt;
+  line-height: 1.58;
+  color: var(--ink-700);
+  font-style: italic;
+}
+
+.book-cover-stats {
+  margin-top: 12mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7mm;
+}
+.book-cover-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.book-cover-stat strong {
+  font-family: var(--font-display);
+  font-size: 20pt;
+  font-weight: 600;
+  color: var(--gold-200);
+  line-height: 1.05;
+}
+.book-cover-stat span {
+  font-family: var(--font-ui);
+  font-size: 7pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 240, 224, 0.72);
+  margin-top: 1mm;
+}
+.book-stat-sep {
+  color: var(--gold-400);
+  font-size: 8pt;
+  opacity: 0.65;
+}
+
+.book-cover-foot {
+  position: absolute;
+  bottom: 9mm;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 7.5pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(241, 220, 163, 0.68);
+}
+
+/* Back cover specifics */
+.book-back-garland {
+  width: 145mm;
+  margin-bottom: 7mm;
+}
+.book-back-garland svg {
+  width: 100%;
+  height: auto;
+}
+.book-back-title {
+  font-family: var(--font-display);
+  font-size: 31pt;
+  font-weight: 600;
+  color: var(--parchment-50);
+  margin: 0 0 4mm;
+  line-height: 1.1;
+}
+.book-back-text {
+  margin: 0;
+  font-size: 11.5pt;
+  line-height: 1.65;
+  color: rgba(247, 240, 224, 0.85);
+  font-style: italic;
+  max-width: 120mm;
+}
+.book-back-shop-card {
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  background: rgba(14, 28, 21, 0.55);
+  border-radius: 3mm;
+  padding: 6mm 10mm;
+  min-width: 96mm;
+}
+.book-back-shop-label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin-bottom: 1.5mm;
+}
+.book-back-shop-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 20pt;
+  color: var(--parchment-50);
+  margin-bottom: 1.5mm;
+}
+.book-back-shop-card p {
+  margin: 0.8mm 0;
+  font-family: var(--font-ui);
+  font-size: 8.2pt;
+  color: rgba(247, 240, 224, 0.84);
+}
+.book-back-url {
+  color: var(--gold-200) !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-top: 2mm !important;
+}
+
+/* ---------- Interior Parchment Pages ---------- */
+.book-parchment-page {
+  background:
+    radial-gradient(circle at 50% 0%, #fffcf4 0%, var(--parchment-100) 64%, var(--parchment-200) 100%);
+  padding: 9mm 11mm;
+  display: flex;
+}
+
+.book-page-frame {
+  flex: 1;
+  border: 1px solid rgba(201, 164, 92, 0.65);
+  border-radius: 3mm;
+  padding: 5.5mm 7mm 5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  position: relative;
+  background: rgba(251, 246, 235, 0.45);
+}
+
+.book-running-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 6.8pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  padding-bottom: 2.2mm;
+  border-bottom: 0.6px solid rgba(201, 164, 92, 0.45);
+}
+.book-head-diamond {
+  color: var(--wax-600);
+  font-size: 7pt;
+}
+
+.book-running-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 6.8pt;
+  color: var(--ink-500);
+  padding-top: 2.2mm;
+  border-top: 0.6px solid rgba(201, 164, 92, 0.45);
+}
+.book-page-num {
+  font-weight: 600;
+  color: var(--pine-800);
+}
+
+.book-eyebrow-crimson {
+  font-family: var(--font-ui);
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--wax-600);
+  margin: 0;
+}
+.book-eyebrow-light {
+  font-family: var(--font-ui);
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin: 0 0 1mm;
+}
+.book-mini-label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 6.6pt;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  margin: 0 0 1mm;
+}
+
+/* ---------- Page 2: 24-Door Collector's Mosaic ---------- */
+.book-band-header {
+  background: linear-gradient(135deg, #172e23 0%, #0f1f18 100%);
+  border: 1px solid var(--gold-400);
+  border-radius: 2.8mm;
+  padding: 3.5mm 6mm 4mm;
+  text-align: center;
+  color: var(--parchment-50);
+}
+.book-band-garland {
+  max-width: 132mm;
+  margin: 0 auto 0.5mm;
+}
+.book-band-garland svg {
+  width: 100%;
+  height: 14mm;
+}
+.book-band-title {
+  font-family: var(--font-display);
+  font-size: 20pt;
+  font-weight: 600;
+  color: var(--parchment-50);
+  margin: 0;
+  line-height: 1.08;
+}
+
+.book-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3mm;
+}
+.book-kpi {
+  background: #fffcf4;
+  border: 1px solid var(--parchment-300);
+  border-radius: 2.2mm;
+  padding: 2.5mm 3mm;
+  text-align: center;
+}
+.book-kpi strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14.5pt;
+  font-weight: 700;
+  color: var(--pine-900);
+  line-height: 1.1;
+}
+.book-kpi span {
+  font-family: var(--font-ui);
+  font-size: 6.4pt;
+  color: var(--ink-500);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.book-mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2.8mm;
+}
+.book-mosaic-tile {
+  background: #fffcf5;
+  border: 1px solid rgba(201, 164, 92, 0.72);
+  border-radius: 2mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.book-mosaic-art {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  background: var(--parchment-200);
+  overflow: hidden;
+}
+.book-mosaic-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.book-mosaic-day {
+  position: absolute;
+  top: 1.3mm;
+  left: 1.3mm;
+  min-width: 5mm;
+  height: 5mm;
+  padding: 0 1mm;
+  border-radius: 999px;
+  background: rgba(21, 40, 31, 0.88);
+  border: 0.6px solid var(--gold-300);
+  color: var(--parchment-50);
+  font-family: var(--font-display);
+  font-size: 7.5pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.book-mosaic-cap {
+  padding: 1.2mm 1.5mm 1.5mm;
+  background: #15281f;
+  color: var(--parchment-50);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3mm;
+}
+.book-mosaic-name {
+  font-family: var(--font-editorial);
+  font-size: 6pt;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-mosaic-stars {
+  font-size: 6pt;
+  color: var(--gold-300);
+  line-height: 1;
+}
+
+/* ---------- Page 3: Taste Profile & Top Favorites ---------- */
+.book-persona-banner {
+  background: linear-gradient(135deg, #fffdf7 0%, #f5ebd4 100%);
+  border: 1.2px solid var(--gold-400);
+  border-left: 3.5px solid var(--wax-600);
+  border-radius: 2.5mm;
+  padding: 4.5mm 6mm;
+}
+.book-persona-title {
+  font-family: var(--font-display);
+  font-size: 21pt;
+  font-weight: 700;
+  color: var(--pine-900);
+  margin: 1mm 0 2mm;
+  line-height: 1.1;
+}
+.book-persona-narrative {
+  margin: 0;
+  font-size: 9.2pt;
+  line-height: 1.52;
+  color: var(--ink-700);
+}
+.book-top-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8mm;
+  margin-top: 2.8mm;
+}
+.book-tag-pill {
+  padding: 0.8mm 2.6mm;
+  border-radius: 999px;
+  background: rgba(139, 38, 53, 0.1);
+  border: 0.6px solid rgba(139, 38, 53, 0.28);
+  color: var(--wax-700);
+  font-family: var(--font-ui);
+  font-size: 6.8pt;
+  font-weight: 600;
+}
+.book-tag-pill em {
+  font-style: normal;
+  opacity: 0.72;
+}
+
+.book-profile-two-col {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 4mm;
+}
+.book-panel {
+  background: #fffcf5;
+  border: 1px solid var(--parchment-300);
+  border-radius: 2.5mm;
+  padding: 3.8mm 4.5mm;
+}
+.book-panel-heading {
+  font-family: var(--font-ui);
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--pine-800);
+  margin: 0 0 2.8mm;
+  padding-bottom: 1.5mm;
+  border-bottom: 0.6px solid var(--parchment-300);
+}
+.book-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+}
+.book-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9mm;
+}
+.book-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 7.2pt;
+  color: var(--ink-700);
+}
+.book-bar-labels strong {
+  color: var(--pine-900);
+}
+.book-bar-track {
+  height: 2.2mm;
+  border-radius: 999px;
+  background: var(--parchment-200);
+  overflow: hidden;
+}
+.book-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.book-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+.book-cat-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 2.5mm;
+  padding: 1.5mm 2mm;
+  border-radius: 1.5mm;
+  background: var(--parchment-50);
+  border: 0.6px solid var(--parchment-200);
+  font-family: var(--font-ui);
+  font-size: 7.4pt;
+}
+.book-cat-name {
+  font-weight: 600;
+  color: var(--pine-900);
+}
+.book-cat-count {
+  font-size: 6.7pt;
+  color: var(--ink-500);
+}
+.book-cat-score {
+  font-weight: 700;
+  color: var(--gold-600);
+}
+
+.book-favorites-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.book-fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+}
+.book-fav-card {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  background: #fffcf5;
+  border: 1px solid var(--parchment-300);
+  border-radius: 2.2mm;
+  padding: 2.3mm 3.2mm;
+}
+.book-fav-rank {
+  font-family: var(--font-display);
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--wax-600);
+  width: 6.5mm;
+  text-align: center;
+  flex-shrink: 0;
+}
+.book-fav-thumb {
+  width: 11.5mm;
+  height: 15.3mm;
+  object-fit: cover;
+  border-radius: 1.2mm;
+  border: 0.8px solid var(--gold-400);
+  flex-shrink: 0;
+}
+.book-fav-body {
+  flex: 1;
+  min-width: 0;
+}
+.book-fav-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2mm;
+}
+.book-fav-head h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 12.5pt;
+  font-weight: 700;
+  color: var(--pine-900);
+  line-height: 1.08;
+}
+.book-fav-meta {
+  margin: 0.4mm 0 0;
+  font-family: var(--font-ui);
+  font-size: 6.8pt;
+  color: var(--ink-500);
+}
+.book-fav-stars {
+  color: var(--gold-500);
+  font-size: 9pt;
+  white-space: nowrap;
+}
+.book-star-empty {
+  color: var(--parchment-300);
+}
+.book-fav-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2mm;
+  margin-top: 1mm;
+}
+.book-fav-tags span {
+  font-family: var(--font-ui);
+  font-size: 6.2pt;
+  padding: 0.4mm 2mm;
+  border-radius: 999px;
+  background: rgba(29, 55, 43, 0.08);
+  color: var(--pine-800);
+}
+.book-fav-note {
+  margin: 1mm 0 0;
+  font-size: 7.8pt;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-700);
+}
+
+.book-empty-box,
+.book-muted-italic {
+  margin: 0;
+  font-size: 8.5pt;
+  font-style: italic;
+  color: var(--ink-500);
+  line-height: 1.5;
+}
+
+/* ---------- Pages 4–27: Individual Tea Monograph (1 Tea per Page) ---------- */
+.book-tea-hero {
+  display: grid;
+  grid-template-columns: 79mm 1fr;
+  gap: 5.5mm;
+  align-items: start;
+}
+
+.book-tea-art-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.book-tea-art-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  border-radius: 3mm;
+  overflow: hidden;
+  border: 1.5px solid var(--gold-400);
+  background: var(--parchment-200);
+  box-shadow: 0 3mm 9mm rgba(21, 40, 31, 0.16);
+}
+.book-tea-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.book-art-day-seal {
+  position: absolute;
+  top: 2.5mm;
+  left: 2.5mm;
+  min-width: 8mm;
+  height: 8mm;
+  padding: 0 1.8mm;
+  border-radius: 999px;
+  background: rgba(21, 40, 31, 0.9);
+  border: 1px solid var(--gold-300);
+  color: var(--parchment-50);
+  font-family: var(--font-display);
+  font-size: 12pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-art-meta-bar {
+  background: #15281f;
+  color: var(--parchment-100);
+  border: 0.8px solid var(--gold-400);
+  border-radius: 2mm;
+  padding: 1.8mm 2.8mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+  font-family: var(--font-ui);
+  font-size: 6.6pt;
+}
+.book-liquor-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6mm;
+  min-width: 0;
+}
+.book-liquor-dot {
+  width: 3.2mm;
+  height: 3.2mm;
+  border-radius: 50%;
+  border: 0.7px solid rgba(255, 248, 224, 0.85);
+  flex-shrink: 0;
+  display: inline-block;
+}
+.book-liquor-dot.large {
+  width: 3.8mm;
+  height: 3.8mm;
+  border-color: rgba(38, 29, 20, 0.25);
+}
+.book-caffeine-tag {
+  color: var(--gold-200);
+  white-space: nowrap;
+}
+
+.book-tea-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+.book-tea-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin-bottom: 1mm;
+}
+.book-tea-motif {
+  display: inline-flex;
+  color: var(--gold-600);
+}
+.book-tea-motif svg {
+  width: 5.5mm;
+  height: 4.8mm;
+}
+.book-tea-title {
+  font-family: var(--font-display);
+  font-size: 24pt;
+  font-weight: 700;
+  color: var(--pine-900);
+  margin: 0 0 0.8mm;
+  line-height: 1.04;
+}
+.book-tea-origin {
+  margin: 0;
+  font-size: 9.2pt;
+  font-style: italic;
+  color: var(--ink-500);
+}
+
+.book-tea-quote {
+  margin: 0;
+  padding: 2.5mm 3.5mm;
+  border-left: 2.2px solid var(--gold-400);
+  background: rgba(255, 252, 244, 0.88);
+  border-radius: 0 2mm 2mm 0;
+  font-size: 8.8pt;
+  line-height: 1.46;
+  font-style: italic;
+  color: var(--ink-900);
+}
+
+.book-note-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm;
+}
+.book-note-pill {
+  padding: 0.9mm 2.6mm;
+  border-radius: 999px;
+  background: rgba(29, 55, 43, 0.08);
+  border: 0.7px solid rgba(29, 55, 43, 0.22);
+  color: var(--pine-800);
+  font-family: var(--font-ui);
+  font-size: 6.9pt;
+  font-weight: 500;
+}
+
+.book-brew-card {
+  background: #fffcf4;
+  border: 1px solid var(--parchment-300);
+  border-radius: 2.4mm;
+  padding: 3mm 3.6mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+}
+.book-brew-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3mm;
+  padding-bottom: 1.4mm;
+  border-bottom: 0.6px solid var(--parchment-200);
+}
+.book-brew-main {
+  font-family: var(--font-ui);
+  font-size: 8.5pt;
+  color: var(--pine-900);
+}
+.book-brew-line {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 7.2pt;
+  line-height: 1.42;
+  color: var(--ink-700);
+}
+.book-brew-resteep {
+  margin: 0.8mm 0 0;
+  padding: 1.3mm 2.2mm;
+  border-radius: 1.5mm;
+  background: rgba(40, 75, 59, 0.08);
+  font-family: var(--font-ui);
+  font-size: 7pt;
+  line-height: 1.38;
+  color: var(--pine-700);
+}
+
+.book-tea-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+  padding-top: 2mm;
+  border-top: 0.6px solid rgba(201, 164, 92, 0.42);
+}
+.book-editorial-copy {
+  margin: 0;
+  font-size: 9pt;
+  line-height: 1.54;
+  color: var(--ink-900);
+}
+.book-editorial-copy.muted {
+  font-size: 8.2pt;
+  color: var(--ink-700);
+}
+
+/* Jaana's Review Box at Bottom of Each Tea Page */
+.book-review-box {
+  margin-top: auto;
+  background: linear-gradient(135deg, #fffdf7 0%, #f7eed9 100%);
+  border: 1.2px solid var(--gold-400);
+  border-radius: 2.8mm;
+  padding: 4mm 5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+}
+.book-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3mm;
+  padding-bottom: 1.8mm;
+  border-bottom: 0.6px solid rgba(201, 164, 92, 0.45);
+}
+.book-review-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14.5pt;
+  font-weight: 700;
+  color: var(--pine-900);
+  line-height: 1.05;
+}
+.book-review-rating {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+.book-big-stars {
+  font-size: 14pt;
+  letter-spacing: 1px;
+  color: var(--gold-500);
+}
+.book-rating-num {
+  font-family: var(--font-ui);
+  font-size: 8pt;
+  font-weight: 700;
+  color: var(--pine-900);
+  background: rgba(201, 164, 92, 0.22);
+  padding: 0.8mm 2.2mm;
+  border-radius: 999px;
+}
+.book-unrated-badge {
+  font-family: var(--font-ui);
+  font-size: 7.5pt;
+  color: var(--ink-500);
+}
+.book-review-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm;
+}
+.book-review-tags span {
+  padding: 0.7mm 2.4mm;
+  border-radius: 999px;
+  background: var(--wax-600);
+  color: var(--parchment-50);
+  font-family: var(--font-ui);
+  font-size: 6.7pt;
+  font-weight: 600;
+}
+.book-review-note {
+  margin: 0;
+  font-size: 9.4pt;
+  line-height: 1.52;
+  font-style: italic;
+  color: var(--ink-900);
+}
+.book-handwrite-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5.5mm;
+  padding: 1mm 0 2mm;
+}
+.book-handwrite-hint {
+  font-family: var(--font-ui);
+  font-size: 7pt;
+  color: var(--ink-500);
+  margin-bottom: -2.5mm;
+}
+.book-rule-line {
+  border-bottom: 0.7px dashed rgba(120, 100, 79, 0.45);
+}
+
+/* ---------- Pages 28–29: Personalized Théhuone Recommendations ---------- */
+.book-rec-hero-band {
+  background: linear-gradient(135deg, #172e23 0%, #0f1f18 100%);
+  border: 1.2px solid var(--gold-400);
+  border-radius: 2.8mm;
+  padding: 4.5mm 6mm;
+  color: var(--parchment-50);
+}
+.book-rec-intro {
+  margin: 1.8mm 0 0;
+  font-size: 8.6pt;
+  line-height: 1.48;
+  color: rgba(247, 240, 224, 0.86);
+}
+.book-rec-intro strong {
+  color: var(--gold-200);
+}
+
+.book-rec-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+.book-rec-stack.compact-top {
+  gap: 2.8mm;
+}
+
+.book-rec-card {
+  background: #fffcf5;
+  border: 1px solid var(--parchment-300);
+  border-left: 3px solid var(--pine-700);
+  border-radius: 2.4mm;
+  padding: 3.4mm 4.2mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8mm;
+}
+.book-rec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3mm;
+}
+.book-rec-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  min-width: 0;
+}
+.book-rec-index {
+  width: 6mm;
+  height: 6mm;
+  border-radius: 50%;
+  background: var(--pine-800);
+  color: var(--gold-200);
+  font-family: var(--font-display);
+  font-size: 10.5pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.book-rec-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14.5pt;
+  font-weight: 700;
+  color: var(--pine-900);
+  line-height: 1.06;
+}
+.book-rec-sub {
+  margin: 0.4mm 0 0;
+  font-family: var(--font-ui);
+  font-size: 6.8pt;
+  color: var(--ink-500);
+}
+.book-rec-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1mm;
+  flex-shrink: 0;
+}
+.book-rec-badge {
+  padding: 0.7mm 2.4mm;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 6.5pt;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.book-rec-badge.match {
+  background: rgba(139, 38, 53, 0.12);
+  border: 0.6px solid rgba(139, 38, 53, 0.35);
+  color: var(--wax-700);
+}
+.book-rec-badge.discovery {
+  background: rgba(201, 164, 92, 0.24);
+  border: 0.6px solid var(--gold-500);
+  color: var(--gold-600);
+}
+.book-rec-badge.evening {
+  background: rgba(59, 79, 107, 0.13);
+  border: 0.6px solid rgba(59, 79, 107, 0.35);
+  color: #2b3e59;
+}
+.book-rec-brew {
+  font-family: var(--font-ui);
+  font-size: 6.6pt;
+  color: var(--pine-700);
+  font-weight: 500;
+}
+
+.book-rec-desc {
+  margin: 0;
+  font-size: 8.4pt;
+  line-height: 1.44;
+  color: var(--ink-900);
+}
+
+.book-rec-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4mm;
+}
+.book-rec-note {
+  padding: 0.5mm 2.2mm;
+  border-radius: 999px;
+  background: rgba(29, 55, 43, 0.07);
+  border: 0.6px solid rgba(29, 55, 43, 0.18);
+  color: var(--pine-800);
+  font-family: var(--font-ui);
+  font-size: 6.4pt;
+}
+
+.book-rec-reason {
+  background: rgba(239, 228, 204, 0.55);
+  border-radius: 1.6mm;
+  padding: 1.6mm 2.6mm;
+  font-family: var(--font-ui);
+  font-size: 7pt;
+  line-height: 1.42;
+  color: var(--ink-700);
+}
+.book-rec-reason strong {
+  color: var(--wax-600);
+}
+
+.book-rebuy-box {
+  margin-top: auto;
+  background: linear-gradient(135deg, #172e23 0%, #0f1f18 100%);
+  border: 1.2px solid var(--gold-400);
+  border-radius: 2.8mm;
+  padding: 4mm 5mm;
+  color: var(--parchment-50);
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+}
+.book-rebuy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3mm;
+}
+.book-rebuy-head .book-mini-label {
+  color: var(--gold-300);
+}
+.book-rebuy-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15pt;
+  font-weight: 600;
+  color: var(--parchment-50);
+  line-height: 1.05;
+}
+.book-shop-pill {
+  padding: 1mm 3mm;
+  border-radius: 999px;
+  border: 0.8px solid var(--gold-400);
+  font-family: var(--font-ui);
+  font-size: 6.8pt;
+  font-weight: 600;
+  color: var(--gold-200);
+  white-space: nowrap;
+}
+.book-rebuy-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8mm;
+}
+.book-rebuy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5mm;
+  padding: 1mm 2.8mm;
+  border-radius: 999px;
+  background: rgba(251, 246, 235, 0.12);
+  border: 0.7px solid rgba(226, 194, 125, 0.45);
+  font-family: var(--font-ui);
+  font-size: 7pt;
+  color: var(--parchment-50);
+}
+.book-rebuy-chip em {
+  font-style: normal;
+  color: var(--gold-300);
+  font-weight: 600;
+}
+.book-rebuy-box .book-muted-italic {
+  color: rgba(247, 240, 224, 0.75);
+}
+.book-shop-footnote {
+  margin: 0;
+  padding-top: 1.5mm;
+  border-top: 0.6px solid rgba(201, 164, 92, 0.3);
+  font-family: var(--font-ui);
+  font-size: 6.8pt;
+  color: rgba(241, 220, 163, 0.82);
+}
+
+/* ==========================================================================
+   FULL-BLEED A4 PDF PRINT RULES (@page + @media print)
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
 @media print {
-  body { background: #fff !important; color: #000 !important; }
-  #snow-canvas, .site-header, .calendar-main, .site-footer, .preview-bar, .modal-close-btn, .journal-toolbar, .link-open-day {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #15281f !important;
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body::before {
     display: none !important;
   }
-  .modal-backdrop { position: static; background: none; padding: 0; }
-  .journal-shell { max-height: none; border: none; box-shadow: none; padding: 0; }
-  .journal-list { overflow: visible; }
+
+  /* Hide all interactive UI when printing the Christmas Tea Book */
+  #snow-canvas,
+  #lock-view,
+  #calendar-view,
+  #day-modal,
+  #lightbox,
+  #journal-modal,
+  #book-modal,
+  #toast {
+    display: none !important;
+  }
+
+  .book-print-root {
+    display: block !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .book-print-root .book-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .book-print-root .book-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
 }
+

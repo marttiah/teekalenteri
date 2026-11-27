@@ -112,6 +112,9 @@
             <span>Makupäiväkirja</span>
             <span id="journal-count-badge" class="count-pill">0/24</span>
           </button>
+          <button type="button" id="open-book-btn" class="gold-outline-btn book-cta-btn" title="Luo ja tallenna joulun kuvitettu Teekirja PDF-tiedostona">
+            <span>📖 Teekirja PDF</span>
+          </button>
           <button type="button" id="lock-now-btn" class="ghost-header-btn" title="Lukitse kalenteri">
             Lukitse
           </button>
@@ -296,7 +299,7 @@
             Tuo varmuuskopio
             <input type="file" id="import-journal-input" accept="application/json" hidden />
           </label>
-          <button type="button" id="print-journal-btn" class="secondary-timer-btn">Tulosta</button>
+          <button type="button" id="print-journal-btn" class="primary-timer-btn">📖 Luo Teekirja (PDF)</button>
         </div>
       </div>
 
@@ -304,8 +307,105 @@
     </div>
   </div>
 
+  <!-- CHRISTMAS TEA BOOK (PDF) STUDIO MODAL -->
+  <div id="book-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+    <div class="book-studio-shell">
+      <button type="button" id="book-close-btn" class="modal-close-btn" aria-label="Sulje Teekirja-esikatselu">✕</button>
+
+      <div class="book-studio-layout">
+        <!-- Left Sidebar: Book Customization & Print Controls -->
+        <aside class="book-studio-sidebar">
+          <div class="book-studio-head">
+            <p class="parchment-eyebrow">Joulun muistokirja · A4 PDF</p>
+            <h2 id="book-modal-title" class="parchment-title book-studio-title">Teekirja</h2>
+            <p class="book-studio-desc">
+              Kuvitettu, sivujen teeman mukainen lahjakirja kaikista 24 teestä, arvioista sekä Théhuoneen henkilökohtaisista teesuosituksista.
+            </p>
+          </div>
+
+          <div class="book-controls-form">
+            <div class="book-field">
+              <label for="book-recipient-input">Saajan nimi</label>
+              <input id="book-recipient-input" type="text" value="Jaana" maxlength="40" />
+            </div>
+
+            <div class="book-field">
+              <label for="book-dedication-input">Kannen omistuskirjoitus</label>
+              <textarea id="book-dedication-input" rows="3"></textarea>
+            </div>
+
+            <div class="book-field">
+              <label for="book-scope-select">Mukaan otettavat luukut</label>
+              <select id="book-scope-select">
+                <option value="all">Kaikki avatut luukut (1 tee / sivu)</option>
+                <option value="rated">Vain arvioidut luukut</option>
+              </select>
+            </div>
+
+            <div class="book-checkboxes">
+              <label class="book-check-row">
+                <input type="checkbox" id="book-include-gallery-cb" checked />
+                <span>24 kuvituksen galleriasivu</span>
+              </label>
+              <label class="book-check-row">
+                <input type="checkbox" id="book-include-recs-cb" checked />
+                <span>Makuprofiili &amp; Théhuoneen teesuositukset</span>
+              </label>
+              <label id="book-demo-wrap" class="book-check-row demo-row hidden">
+                <input type="checkbox" id="book-demo-cb" />
+                <span>Esikatsele esimerkkiarvioilla (demo)</span>
+              </label>
+            </div>
+
+            <p id="book-unlock-notice" class="book-unlock-notice hidden"></p>
+
+            <div class="book-import-row">
+              <label class="secondary-timer-btn import-label full-width">
+                📥 Tuo arviot varmuuskopiosta (.json)
+                <input type="file" id="book-import-journal-input" accept="application/json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="book-studio-footer">
+            <div class="book-meta-row">
+              <span id="book-page-count" class="book-page-pill">30 sivua · A4</span>
+              <span class="book-theme-pill">✦ Sama teema &amp; kuvitukset</span>
+            </div>
+
+            <button type="button" id="book-print-pdf-btn" class="wax-seal-btn book-print-btn">
+              <span class="seal-dot" aria-hidden="true"></span>
+              <span>Tallenna / Tulosta PDF</span>
+            </button>
+
+            <p class="book-print-tip">
+              <strong>Vinkki PDF-tallennukseen:</strong> Valitse tulostusikkunassa kohteeksi
+              <em>Tallenna PDF-muodossa</em>, paperikooksi <em>A4</em>, marginaaleiksi <em>Ei mitään</em>
+              ja ruksaa <em>Taustagrafiikat</em> päälle.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Right Pane: Live Scaled A4 Book Preview -->
+        <div id="book-preview-viewport" class="book-preview-viewport">
+          <div id="book-loader" class="book-loader">
+            <div class="spinner"></div>
+            <p id="book-loader-text">Puretaan vintage-kuvituksia…</p>
+            <div class="book-progress-track">
+              <div id="book-loader-fill" class="book-progress-fill"></div>
+            </div>
+          </div>
+          <div id="book-preview-stage" class="book-preview-stage hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- DEDICATED DIRECT-CHILD PRINT CONTAINER (guarantees crisp multi-page A4 PDF in every browser) -->
+  <div id="book-print-root" class="book-print-root" aria-hidden="true"></div>
 
   <script type="module" src="./src/app.js"></script>
 </body>

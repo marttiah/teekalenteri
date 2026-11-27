@@ -1,0 +1,33 @@
+name: Aamumuistutus sähköpostilla (1.–24.12.)
+
+on:
+  schedule:
+    # 05:00 UTC = 07:00 Suomen aikaa (EET) joulukuun 1.–24. päivinä
+    - cron: '0 5 1-24 12 *'
+  workflow_dispatch:
+    inputs:
+      force_day:
+        description: 'Testaa tietyllä luukun numerolla (1–24), jätä tyhjäksi normaalikäytössä'
+        required: false
+        default: ''
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Lähetä aamumuistutus
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          REMINDER_TO_EMAIL: ${{ secrets.REMINDER_TO_EMAIL }}
+          REMINDER_FROM_EMAIL: ${{ secrets.REMINDER_FROM_EMAIL }}
+          CALENDAR_URL: ${{ secrets.CALENDAR_URL }}
+          FORCE_DAY: ${{ inputs.force_day }}
+        run: node scripts/send-reminder.mjs

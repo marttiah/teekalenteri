@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "algorithm": "AES-256-GCM",
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 310000,
+  "calendarYear": 2026,
+  "updatedAt": "2026-11-27T14:22:36.229Z",
+  "images": {
+    "1": {
+      "file": "day-01.enc",
+      "mime": "image/webp",
+      "bytes": 359470
+    },
+    "2": {
+      "file": "day-02.enc",
+      "mime": "image/webp",
+      "bytes": 316186
+    },
+    "3": {
+      "file": "day-03.enc",
+      "mime": "image/webp",
+      "bytes": 308616
+    },
+    "4": {
+      "file": "day-04.enc",
+      "mime": "image/webp",
+      "bytes": 322926
+    },
+    "5": {
+      "file": "day-05.enc",
+      "mime": "image/webp",
+      "bytes": 347876
+    },
+    "6": {
+      "file": "day-06.enc",
+      "mime": "image/webp",
+      "bytes": 321508
+    },
+    "7": {
+      "file": "day-07.enc",
+      "mime": "image/webp",
+      "bytes": 342574
+    },
+    "8": {
+      "file": "day-08.enc",
+      "mime": "image/webp",
+      "bytes": 359316
+    },
+    "9": {
+      "file": "day-09.enc",
+      "mime": "image/webp",
+      "bytes": 308116
+    },
+    "10": {
+      "file": "day-10.enc",
+      "mime": "image/webp",
+      "bytes": 341982
+    },
+    "11": {
+      "file": "day-11.enc",
+      "mime": "image/webp",
+      "bytes": 347976
+    },
+    "12": {
+      "file": "day-12.enc",
+      "mime": "image/webp",
+      "bytes": 306248
+    },
+    "13": {
+      "file": "day-13.enc",
+      "mime": "image/webp",
+      "bytes": 319510
+    },
+    "14": {
+      "file": "day-14.enc",
+      "mime": "image/webp",
+      "bytes": 63008
+    },
+    "15": {
+      "file": "day-15.enc",
+      "mime": "image/webp",
+      "bytes": 335910
+    },
+    "16": {
+      "file": "day-16.enc",
+      "mime": "image/webp",
+      "bytes": 52864
+    },
+    "17": {
+      "file": "day-17.enc",
+      "mime": "image/webp",
+      "bytes": 59858
+    },
+    "18": {
+      "file": "day-18.enc",
+      "mime": "image/webp",
+      "bytes": 68324
+    },
+    "19": {
+      "file": "day-19.enc",
+      "mime": "image/webp",
+      "bytes": 65386
+    },
+    "20": {
+      "file": "day-20.enc",
+      "mime": "image/webp",
+      "bytes": 67188
+    },
+    "21": {
+      "file": "day-21.enc",
+      "mime": "image/webp",
+      "bytes": 73860
+    },
+    "22": {
+      "file": "day-22.enc",
+      "mime": "image/webp",
+      "bytes": 70350
+    },
+    "23": {
+      "file": "day-23.enc",
+      "mime": "image/webp",
+      "bytes": 63316
+    },
+    "24": {
+      "file": "day-24.enc",
+      "mime": "image/webp",
+      "bytes": 49080
+    }
+  },
+  "slots": {
+    "calendar": {
+      "salt": "PNxA3nmtSTKoM89BrkdHMQ==",
+      "wrapped": "fbSLlY8iAgoZU9UZTKGfAW3ZVB0NzO5otQaJBzmtNggaFOJW+tkXeaTIIACRPhdDKF93jELgatcxVc2c+CfINXdOoIzMpd4RPvZhgrXjktrogC3PtJHCGPpOTeC0RDmBsc+U+g+W1yrXhw=="
+    },
+    "preview": {
+      "salt": "rERWO7zLwDnfhwW8D61jtw==",
+      "wrapped": "YLVoVBVJeeZnz1hAfw4k71pBTmNHt2ojqxpjpQLyc8E4rmpaF54PxROkzv7ReMDUhxTauOXwM0ub0O1OiCuCVXNUyp4a+z/UPQB3ph+wv8UNc9KrV67YDnz21qIT2zc/82iS2QIuk8HA"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "teekalenteri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interaktiivinen teejoulukalenteri Théhuoneen 24 teen seuraksi — AES-256-GCM-salattu sisältö, haudutusajastin ja makupäiväkirja",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build:vault": "node scripts/build-vault.mjs",
+    "rekey": "node scripts/rekey.mjs",
+    "send:reminder": "node scripts/send-reminder.mjs"
+  }
+}

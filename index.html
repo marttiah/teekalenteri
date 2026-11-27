@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teekalenteri · 24 talvista teehetkeä</title>
+  <meta name="description" content="Salasanalla suojattu joulukalenteri Théhuoneen 24 teen makumatkalle — vintage-kuvitukset, haudutusajastin ja makupäiväkirja." />
+  <meta name="theme-color" content="#15281f" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315281f'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23c9a45c' stroke-width='2.5'/%3E%3Cpath d='M18 30h22v7a11 11 0 0 1-22 0v-7zm22 2h4a4 4 0 0 1 0 8h-4' fill='none' stroke='%23e2c27d' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M25 22c0-3 3-3 3-6m6 6c0-3 3-3 3-6' fill='none' stroke='%23c9a45c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- LOCK SCREEN (zero private data rendered before AES-GCM decryption) -->
+  <main id="lock-view" class="lock-view">
+    <section class="envelope-card" aria-labelledby="lock-title">
+      <div class="card-corner tl" aria-hidden="true"></div>
+      <div class="card-corner tr" aria-hidden="true"></div>
+      <div class="card-corner bl" aria-hidden="true"></div>
+      <div class="card-corner br" aria-hidden="true"></div>
+
+      <div class="spruce-crest" id="lock-crest" aria-hidden="true"></div>
+
+      <p class="eyebrow">Joulukuu · 24 teehetkeä</p>
+      <h1 id="lock-title" class="lock-title">Teekalenteri</h1>
+      <p class="lock-subtitle">
+        Kaksikymmentäneljä talvista makumatkaa maailman teetarhoilta — sinetöity vain sinulle.
+      </p>
+
+      <div class="hairline-ornament" aria-hidden="true"><span>✦</span></div>
+
+      <form id="unlock-form" class="unlock-form" autocomplete="off">
+        <label for="password-input" class="field-label">Salasana</label>
+        <div class="password-row">
+          <input
+            id="password-input"
+            type="password"
+            placeholder="Kirjoita salainen avainsana…"
+            required
+            autocomplete="current-password"
+          />
+          <button type="button" id="toggle-pw-btn" class="icon-ghost-btn" aria-label="Näytä tai piilota salasana" title="Näytä salasana">
+            👁
+          </button>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" id="remember-checkbox" checked />
+          <span>Pidä kalenteri avattuna tällä laitteella</span>
+        </label>
+
+        <button type="submit" id="unlock-btn" class="wax-seal-btn">
+          <span class="seal-dot" aria-hidden="true"></span>
+          <span id="unlock-btn-label">Avaa sinetti</span>
+        </button>
+
+        <p id="lock-error" class="lock-error" role="alert" aria-live="polite"></p>
+      </form>
+
+      <p class="security-footnote">
+        Sisältö ja kuvitukset on suojattu AES-256-GCM-salauksella suoraan selaimessa.
+      </p>
+    </section>
+  </main>
+
+  <!-- MAIN CALENDAR VIEW (populated only after successful AES-GCM decrypt) -->
+  <div id="calendar-view" class="calendar-view hidden">
+    <!-- Preview Mode Ribbon (only shown when unlocked with preview password) -->
+    <aside id="preview-bar" class="preview-bar hidden" aria-label="Esikatselutila">
+      <div class="preview-bar-inner">
+        <div class="preview-badge">
+          <span class="preview-dot"></span>
+          <strong>Esikatselutila</strong>
+          <span class="preview-hint">Kaikki 24 luukkua avattavissa</span>
+        </div>
+        <div class="preview-controls">
+          <label for="sim-date-select">Simuloi päivä:</label>
+          <select id="sim-date-select">
+            <option value="all">Kaikki 24 auki</option>
+            <option value="pre">Ennen 1.12. (kaikki lukossa)</option>
+            <option value="1">1.12.</option>
+            <option value="5">5.12.</option>
+            <option value="10">10.12.</option>
+            <option value="13">13.12.</option>
+            <option value="15">15.12.</option>
+            <option value="20">20.12.</option>
+            <option value="24">24.12.</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <p class="header-eyebrow">Théhuone, Helsinki · 24 peltipurkkia</p>
+          <h1 id="calendar-heading" class="site-title">Teekalenteri</h1>
+          <p id="calendar-status-line" class="site-subtitle"></p>
+        </div>
+
+        <nav class="header-actions" aria-label="Kalenterin toiminnot">
+          <button type="button" id="order-toggle-btn" class="gold-outline-btn" title="Vaihda luukkujen järjestystä">
+            <span id="order-toggle-label">Purkkijärjestys</span>
+          </button>
+          <button type="button" id="open-journal-btn" class="gold-outline-btn">
+            <span>Makupäiväkirja</span>
+            <span id="journal-count-badge" class="count-pill">0/24</span>
+          </button>
+          <button type="button" id="lock-now-btn" class="ghost-header-btn" title="Lukitse kalenteri">
+            Lukitse
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="calendar-main">
+      <!-- Countdown / Today Callout -->
+      <section id="today-banner" class="today-banner hidden" aria-live="polite"></section>
+
+      <!-- 24 Golden Tea Tins Grid -->
+      <section class="tins-section" aria-label="Joulukalenterin 24 luukkua">
+        <div id="doors-grid" class="doors-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="hairline-ornament light" aria-hidden="true"><span>✦</span></div>
+      <p>Rauhallisia talviaamuja ja lämpimiä teehetkiä · Théhuoneen 24 teen seuralainen</p>
+    </footer>
+  </div>
+
+  <!-- DAY DETAIL MODAL (Vintage Postcard + Brewing Timer + Tasting Diary) -->
+  <div id="day-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-tea-name">
+    <div class="modal-shell">
+      <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Sulje kortti">✕</button>
+
+      <div class="postcard-layout">
+        <!-- Left column: Vintage Illustration -->
+        <div class="postcard-art-col">
+          <div class="art-frame" id="art-frame">
+            <div id="art-loader" class="art-loader">
+              <div class="spinner"></div>
+              <span>Avataan päivän korttia…</span>
+            </div>
+            <img id="modal-art-img" class="modal-art-img hidden" alt="" />
+            <button type="button" id="zoom-art-btn" class="zoom-art-btn hidden" title="Suurenna kuvitus">
+              Suurenna ⤢
+            </button>
+          </div>
+
+          <div class="art-caption-bar">
+            <div class="liquor-pill">
+              <span id="modal-liquor-swatch" class="liquor-swatch"></span>
+              <span id="modal-liquor-name"></span>
+            </div>
+            <span id="modal-caffeine-pill" class="caffeine-pill"></span>
+          </div>
+
+          <div id="modal-nav-days" class="modal-nav-days">
+            <button type="button" id="prev-day-btn" class="nav-day-btn">← Edellinen</button>
+            <span id="modal-day-indicator" class="nav-day-label"></span>
+            <button type="button" id="next-day-btn" class="nav-day-btn">Seuraava →</button>
+          </div>
+        </div>
+
+        <!-- Right column: Parchment Tea Monograph, Brewing Timer & Tasting Journal -->
+        <div class="postcard-info-col">
+          <div class="parchment-header">
+            <p id="modal-day-eyebrow" class="parchment-eyebrow"></p>
+            <h2 id="modal-tea-name" class="parchment-title"></h2>
+            <p id="modal-tea-origin" class="parchment-origin"></p>
+          </div>
+
+          <blockquote id="modal-label-quote" class="label-quote"></blockquote>
+
+          <!-- Tasting Notes Tags -->
+          <div id="modal-notes-tags" class="notes-tags"></div>
+
+          <!-- Terroir & Origin Story -->
+          <div class="info-block">
+            <h3 class="section-mini-heading">Alkuperä & kasvuympäristö</h3>
+            <p id="modal-terroir" class="editorial-text"></p>
+          </div>
+
+          <!-- Ingredients -->
+          <div class="info-block">
+            <h3 class="section-mini-heading">Ainekset</h3>
+            <p id="modal-ingredients" class="editorial-text muted"></p>
+          </div>
+
+          <!-- Interactive Tea Brewing Timer -->
+          <section class="timer-card" aria-label="Teekohtainen haudutusajastin">
+            <div class="timer-header">
+              <div>
+                <h3 class="section-mini-heading">Haudutusajastin</h3>
+                <p id="timer-specs-line" class="timer-specs"></p>
+              </div>
+              <button type="button" id="timer-sound-btn" class="sound-toggle-btn" title="Äänimerkki päälle / pois">
+                🔔 Ääni päällä
+              </button>
+            </div>
+
+            <div class="timer-body">
+              <div class="timer-ring-wrap">
+                <svg class="timer-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle id="timer-ring-progress" class="ring-progress" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="timer-readout">
+                  <span id="timer-display" class="timer-digits">02:30</span>
+                  <span id="timer-status-text" class="timer-sub">Valmis</span>
+                </div>
+              </div>
+
+              <div class="timer-controls-col">
+                <div id="timer-presets" class="timer-presets"></div>
+
+                <div class="timer-action-row">
+                  <button type="button" id="timer-start-btn" class="primary-timer-btn">Käynnistä</button>
+                  <button type="button" id="timer-reset-btn" class="secondary-timer-btn">Nollaa</button>
+                  <button type="button" id="timer-plus-btn" class="nudge-btn" title="Lisää 30 sekuntia">+30 s</button>
+                </div>
+
+                <p id="timer-dosage-line" class="timer-tip-line"></p>
+                <p id="timer-water-tip" class="timer-tip-line"></p>
+                <p id="timer-resteep-tip" class="timer-resteep hidden"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Wife's Tasting Journal & Star Rating -->
+          <section class="diary-card" aria-label="Makupäiväkirja">
+            <div class="diary-header">
+              <h3 class="section-mini-heading">Oma makupäiväkirja</h3>
+              <span id="diary-save-status" class="save-status"></span>
+            </div>
+
+            <div class="star-rating-row">
+              <span class="star-label">Arvosana:</span>
+              <div id="star-rating" class="stars" role="radiogroup" aria-label="Tähtiarviointi 1–5"></div>
+              <button type="button" id="clear-rating-btn" class="clear-rating-btn hidden">Tyhjennä</button>
+            </div>
+
+            <div id="impression-chips" class="impression-chips" aria-label="Pikatunnelmat"></div>
+
+            <label for="diary-notes-input" class="sr-only">Omat makumuistiinpanot</label>
+            <textarea
+              id="diary-notes-input"
+              class="diary-textarea"
+              rows="3"
+              placeholder="Kirjaa tuoksut, makumuistot tai milloin tämä tee maistui parhaiten…"
+            ></textarea>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN ILLUSTRATION LIGHTBOX -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Suurennettu kuvitus">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Sulje suurennos">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <!-- TASTING JOURNAL OVERVIEW DRAWER / MODAL -->
+  <div id="journal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="journal-modal-title">
+    <div class="journal-shell">
+      <button type="button" id="journal-close-btn" class="modal-close-btn" aria-label="Sulje makupäiväkirja">✕</button>
+      <div class="journal-top">
+        <p class="parchment-eyebrow">Joulukuun muistot</p>
+        <h2 id="journal-modal-title" class="parchment-title">Makupäiväkirja</h2>
+        <div id="journal-stats" class="journal-stats"></div>
+      </div>
+
+      <div class="journal-toolbar">
+        <div class="journal-filters">
+          <button type="button" class="filter-chip active" data-filter="all">Kaikki</button>
+          <button type="button" class="filter-chip" data-filter="rated">Arvioidut</button>
+          <button type="button" class="filter-chip" data-filter="top">Suosikit (4–5 ★)</button>
+        </div>
+        <div class="journal-io">
+          <button type="button" id="export-journal-btn" class="secondary-timer-btn">Vie varmuuskopio</button>
+          <label class="secondary-timer-btn import-label">
+            Tuo varmuuskopio
+            <input type="file" id="import-journal-input" accept="application/json" hidden />
+          </label>
+          <button type="button" id="print-journal-btn" class="secondary-timer-btn">Tulosta</button>
+        </div>
+      </div>
+
+      <div id="journal-list" class="journal-list"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

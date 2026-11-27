@@ -20,15 +20,6 @@ import {
 } from './journal.js';
 
 const REMEMBER_PW_KEY = 'teekalenteri_remembered_pw_v1';
-const ORDER_PREF_KEY = 'teekalenteri_order_v1';
-
-// Mirrors the physical 6x4 golden tea tin box layout!
-const BOX_ORDER = [
-  7, 5, 12, 16, 19, 21,
-  10, 6, 4, 14, 18, 22,
-  13, 3, 2, 1, 24, 23,
-  9, 8, 11, 17, 15, 20,
-];
 const SEQUENTIAL_ORDER = Array.from({ length: 24 }, (_, i) => i + 1);
 
 const vault = new TeaVault();
@@ -40,7 +31,6 @@ const state = {
   teasData: null,
   teasByDay: new Map(),
   activeDay: null,
-  boxOrder: localStorage.getItem(ORDER_PREF_KEY) === 'box',
   journalFilter: 'all',
   saveTimer: null,
 };
@@ -65,8 +55,6 @@ const els = {
   simDateSelect: document.getElementById('sim-date-select'),
   calendarHeading: document.getElementById('calendar-heading'),
   calendarStatusLine: document.getElementById('calendar-status-line'),
-  orderToggleBtn: document.getElementById('order-toggle-btn'),
-  orderToggleLabel: document.getElementById('order-toggle-label'),
   openJournalBtn: document.getElementById('open-journal-btn'),
   journalCountBadge: document.getElementById('journal-count-badge'),
   lockNowBtn: document.getElementById('lock-now-btn'),
@@ -201,10 +189,6 @@ function isDoorUnlocked(day) {
   return day <= getUnlockWindow().maxUnlockedDay;
 }
 
-function updateOrderToggleUI() {
-  els.orderToggleLabel.textContent = state.boxOrder ? 'Järjestys 1–24' : 'Purkkijärjestys';
-}
-
 function updateJournalCountBadge() {
   const journal = loadJournal();
   const count = Object.keys(journal).length;
@@ -216,14 +200,12 @@ function renderTodayBanner() {
   const opened = loadOpenedDays();
 
   if (state.mode === 'preview' && state.simDate === 'all') {
-    const pendingCount = [...state.teasByDay.values()].filter((t) => !t.illustrationReady).length;
     els.todayBanner.classList.remove('hidden');
     els.todayBanner.innerHTML = `
       <div class="banner-content">
         <span class="banner-eyebrow">Esikatselu · Kaikki luukut käytössä</span>
         <p class="banner-text">
           Voit avata minkä tahansa luukun 1–24 tai testata yläpalkista päivämäärälukitusta.
-          ${pendingCount > 0 ? `<em>(14/24 vintage-kuvitusta valmiina; ${pendingCount} luukussa vielä väliaikainen kasvitieteellinen näytekortti.)</em>` : ''}
         </p>
       </div>
     `;
@@ -237,7 +219,7 @@ function renderTodayBanner() {
         <span class="banner-eyebrow">Lähtölaskenta joulukuuhun</span>
         <p class="banner-text">
           Ensimmäinen teeluukku avautuu <strong>${win.daysUntilDec1} ${win.daysUntilDec1 === 1 ? 'päivän' : 'päivän'} päästä</strong> 1. joulukuuta.
-          Sitä odotellessa voit ihailla kultaisia purkkeja ja lämmittää vedenkeittimen valmiiksi!
+          Sitä odotellessa voit ihailla joulukalenteria ja lämmittää vedenkeittimen valmiiksi!
         </p>
       </div>
     `;
@@ -255,7 +237,7 @@ function renderTodayBanner() {
           ${
             isOpened && tea
               ? `Päivän tee: <strong>${tea.name}</strong> (${tea.originCountry}).`
-              : `Luukku <strong>${win.todayDoor}</strong> on nyt avattavissa! Etsi kultainen purkki #${win.todayDoor} ja avaa päivän yllätys.`
+              : `Luukku <strong>${win.todayDoor}</strong> on nyt avattavissa! Avaa päivän teehetki ja kurkista yllätykseen.`
           }
         </p>
       </div>
@@ -286,21 +268,20 @@ function renderDoorsGrid() {
   const win = getUnlockWindow();
   const opened = loadOpenedDays();
   const journal = loadJournal();
-  const order = state.boxOrder ? BOX_ORDER : SEQUENTIAL_ORDER;
 
   const unlockedCount = win.maxUnlockedDay;
   els.calendarStatusLine.textContent =
     state.mode === 'preview' && state.simDate === 'all'
       ? '24 talvista teehetkeä · Esikatselutila'
       : unlockedCount === 0
-      ? 'Avautuu 1.–24. joulukuuta · yksi peltipurkki joka aamu'
+      ? 'Avautuu 1.–24. joulukuuta · yksi teeluukku joka aamu'
       : `${unlockedCount} / 24 luukkua avattavissa · ${opened.size} avattu`;
 
   els.doorsGrid.innerHTML = '';
 
   const showPreviewArt = state.mode === 'preview' && state.previewGallery;
 
-  order.forEach((day) => {
+  SEQUENTIAL_ORDER.forEach((day) => {
     const tea = state.teasByDay.get(day);
     const unlocked = isDoorUnlocked(day);
     const isToday = win.todayDoor === day;
@@ -384,7 +365,7 @@ function renderDoorsGrid() {
         btn.classList.remove('shake');
         void btn.offsetWidth;
         btn.classList.add('shake');
-        showToast(`Malttia! Peltipurkki #${day} odottaa vielä ${day}. joulukuuta.`);
+        showToast(`Malttia! Luukku ${day} odottaa vielä ${day}. joulukuuta.`);
         return;
       }
       openDayModal(day);
@@ -405,6 +386,9 @@ async function openDayModal(day) {
 
   els.dayModal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
+  els.dayModal.scrollTop = 0;
+  const infoCol = els.dayModal.querySelector('.postcard-info-col');
+  if (infoCol) infoCol.scrollTop = 0;
 
   // Populate text immediately
   els.modalDayEyebrow.textContent = `Joulukuun ${tea.day}. päivä · ${tea.category}`;
@@ -663,7 +647,6 @@ async function handleUnlock(password, remember) {
     }
 
     els.calendarHeading.textContent = teasData.title || 'Teekalenteri';
-    updateOrderToggleUI();
     updateJournalCountBadge();
     renderTodayBanner();
     renderDoorsGrid();
@@ -724,18 +707,6 @@ function wireEvents() {
     state.simDate = els.simDateSelect.value;
     renderTodayBanner();
     renderDoorsGrid();
-  });
-
-  els.orderToggleBtn.addEventListener('click', () => {
-    state.boxOrder = !state.boxOrder;
-    localStorage.setItem(ORDER_PREF_KEY, state.boxOrder ? 'box' : 'seq');
-    updateOrderToggleUI();
-    renderDoorsGrid();
-    showToast(
-      state.boxOrder
-        ? 'Luukut järjestetty fyysisen purkkilaatikon mukaan.'
-        : 'Luukut järjestetty järjestykseen 1–24.'
-    );
   });
 
   els.lockNowBtn.addEventListener('click', lockCalendar);

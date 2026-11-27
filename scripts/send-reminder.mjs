@@ -28,23 +28,23 @@ function getHelsinkiDateParts() {
 const DAILY_LINES = [
   'Joulukuun ensimmäinen teeluukku odottaa lämpimänä!',
   'Uusi talviaamu, uusi teetarina maailmalta.',
-  'Kiehauta vesi ja kurkista päivän peltipurkkiin.',
+  'Kiehauta vesi ja kurkista päivän teeluukkuun.',
   'Hetki rauhaa ja höyryävää teetä päivän alkuun.',
   'Viides luukku on auennut — mitä tuoksuja tänään löytyy?',
   'Hyvää itsenäisyyspäivää ja lämmintä teehetkeä!',
   'Seitsemäs luukku on valmis avattavaksi.',
   'Uusi aamu ja kahdeksas teeseikkailu odottaa.',
-  'Yhdeksännen päivän peltipurkki kutsuu teehetkeen.',
+  'Yhdeksännen päivän teeluukku kutsuu teehetkeen.',
   'Kymmenes luukku on auki — muista myös makupäiväkirja!',
   'Pieni pysähdys talvipäivän keskelle kuuman kupin äärellä.',
   'Puoliväli lähestyy! Kahdestoista teeluukku odottaa.',
   'Hyvää Lucian päivää! Kolmastoista teeluukku on auennut.',
-  'Neljästoista peltipurkki ja uusi tuoksujen maailma.',
+  'Neljästoista luukku ja uusi tuoksujen maailma.',
   'Viidestoista luukku odottaa avaajaansa.',
   'Kuudestoista talvinen teehetki on nyt auki.',
   'Seitsemästoista luukku kutsuu hengähtämään hetkeksi.',
   'Viikko jouluun! Kahdeksastoista teeluukku on avautunut.',
-  'Yhdeksästoista peltipurkki odottaa kuumaa vettä.',
+  'Yhdeksästoista teeluukku odottaa kuumaa vettä.',
   'Kymmenen kertaa kaksi — kahdeskymmenes luukku on auki!',
   'Talvipäivänseisaus! Lämpöä vuoden lyhyimpään päivään.',
   'Kaksi yötä aattoon — kahdeskymmenestoinen luukku odottaa.',
@@ -75,7 +75,7 @@ function buildEmailHtml(day, calendarUrl) {
     <tr>
       <td style="padding:28px 32px 36px;text-align:center;">
         <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#3d3023;">
-          Etsi kultainen teepurkki numero <strong>${day}</strong>, avaa päivän kuvitus ja käynnistä haudutusajastin.
+          Avaa luukku numero <strong>${day}</strong>, ihaile päivän kuvitusta ja käynnistä haudutusajastin.
         </p>
         <a href="${calendarUrl}" style="display:inline-block;padding:14px 30px;background-color:#8b2635;color:#f7f0e0;text-decoration:none;border-radius:999px;font-family:sans-serif;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;border:1px solid #c9a45c;">
           Avaa luukku ${day}
@@ -98,7 +98,7 @@ function buildEmailText(day, calendarUrl) {
     `Luukku ${day} on nyt auki!`,
     line,
     '',
-    `Etsi kultainen teepurkki numero ${day}, avaa päivän kuvitus ja käynnistä haudutusajastin:`,
+    `Avaa luukku numero ${day}, ihaile päivän kuvitusta ja käynnistä haudutusajastin:`,
     calendarUrl,
   ].join('\n');
 }

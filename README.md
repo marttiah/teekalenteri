@@ -9,7 +9,6 @@ Interaktiivinen joulukalenterinettisivu kumppaniksi **Théhuoneen (Helsinki)** 2
   - **Esikatselusalasana**: Avaa esikatselutilan, jossa kaikki 24 luukkua ovat heti avattavissa ja mukana on päivämääräsimulaattori.
 - **Teekohtainen haudutusajastin**: Automaattinen veden lämpötila, haudutusaika, pikavalinnat, uudelleenhaudutusvinkit ja lempeä Web Audio -teekello.
 - **Makupäiväkirja & tähtiarviointi**: 1–5 tähden arviointi, pikatunnelmat, muistiinpanot, suodatus, tulostettava muistokirja sekä JSON-varmuuskopiointi.
-- **Purkkijärjestys**: Valittavissa sekä järjestys `1–24` että fyysisen 6×4-peltipurkkilaatikon mukainen sekoitettu järjestys.
 - **Valinnainen päivittäinen aamumuistutus sähköpostilla**: GitHub Actions -ajastus 1.–24.12. klo 07:00 Suomen aikaa.
 
 ---

@@ -24,8 +24,12 @@ jobs:
           node-version: '22'
 
       - name: Asenna nodemailer Gmail-lähetystä varten
-        if: ${{ secrets.GMAIL_APP_PASSWORD != '' }}
-        run: npm install --no-save nodemailer
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          if [ -n "$GMAIL_APP_PASSWORD" ]; then
+            npm install --no-save nodemailer
+          fi
 
       - name: Lähetä aamumuistutus
         env:

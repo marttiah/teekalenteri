@@ -4,7 +4,7 @@
   "kdf": "PBKDF2-SHA256",
   "iterations": 310000,
   "calendarYear": 2026,
-  "updatedAt": "2026-11-27T20:35:40.225Z",
+  "updatedAt": "2026-11-30T13:01:51.431Z",
   "images": {
     "1": {
       "file": "day-01.enc",
@@ -129,12 +129,12 @@
   },
   "slots": {
     "calendar": {
-      "salt": "q+Wki9BX2jVTiKy1tPEmWg==",
-      "wrapped": "OIqmZlOk0gb3EVvz0lZP0M8GLDRw93sfBeaD3BnF2XTzaPwZzqoEzUtPRmL97DQ3S0UCZhG9YQlQ43TKHsbKWRcYXX7f5ofbkUvpiUJToazdmFRZfLcK4S4pPMfpDQrH+yX54PKhnKBeHA=="
+      "salt": "uZlJk9fW+9FCUjd0kjlcQg==",
+      "wrapped": "gY97Fp/N4QpL2yZYTHwxqVNzHId7rCq/WGRIhSHDg1Ob9XBlD6XbvjBSGJSyqaK4NIGwNdHu+eiGKrEx4u9N0KfmiVzIvufSrHBiqSj+O4RP06cQNffLCcVIDDiEkewUFqIWABK0MesJ4w=="
     },
     "preview": {
-      "salt": "lKBgKFcCLlQDDXi28IqTsQ==",
-      "wrapped": "yu8Lp/MjNx7CM6IDRyTp/bZlrTQTtWut2e1q5LHy5gPmYQ/WjQ0DiRUyk01S03t4DRRXRxLvwsOV+vYzcuHxlyhbkBbqu3KVsW43ScnxiNc14SGzh44W37oj8FoQCmu9LN6Ibt50lmz1"
+      "salt": "xNuTqVNQ2uF7blKtoWaNuw==",
+      "wrapped": "LA5ID3LdEwDXF5KbO6qGANCCT4KpBBr15oimZeJCLg9D22GdUao0Ou1PfFvxVblXN/LX2MTO2txj7rkHyXjWsPxR54T+IOArgL6phh2hYCo2pGJL/ZO39efmdV8DceT++1DlTStUqyH8"
     }
   }
 }

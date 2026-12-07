@@ -2,14 +2,21 @@ name: Aamumuistutus sähköpostilla (1.–24.12.)
 
 on:
   schedule:
-    # 05:00 UTC = 07:00 Suomen aikaa (EET) joka aamu 1.–24.12.
-    - cron: '0 5 1-24 12 *'
+    # Vältetään ruuhkainen tasatunti 05:00 UTC (joka viivästyi GitHubissa jopa 9 h):
+    # 04:47 UTC = 06:47 Suomen aikaa (EET), ja varalaukaisu 05:19 UTC = 07:19 Suomen aikaa.
+    # Alla oleva päiväkohtainen välimuistilukko takaa, että viesti lähtee enintään kerran päivässä.
+    - cron: '47 4 1-24 12 *'
+    - cron: '19 5 1-24 12 *'
   workflow_dispatch:
     inputs:
       force_day:
         description: 'Testaa tietyllä luukun numerolla (1–24), jätä tyhjäksi normaalikäytössä'
         required: false
         default: ''
+
+concurrency:
+  group: daily-reminder
+  cancel-in-progress: false
 
 jobs:
   send-reminder:
@@ -18,12 +25,32 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Selvitä Suomen päivämäärä
+        id: helsinki
+        run: |
+          echo "date=$(TZ=Europe/Helsinki date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Tarkista onko tämän päivän muistutus jo lähetetty
+        id: sent-cache
+        if: ${{ inputs.force_day == '' }}
+        uses: actions/cache@v6
+        with:
+          path: .reminder-sent
+          key: reminder-sent-${{ steps.helsinki.outputs.date }}
+
+      - name: Ohita jos päivän viesti on jo lähetetty
+        if: ${{ inputs.force_day == '' && steps.sent-cache.outputs.cache-hit == 'true' }}
+        run: |
+          echo "Päivän ${{ steps.helsinki.outputs.date }} muistutus on jo lähetetty aiemmin tänään. Ohitetaan."
+
       - name: Setup Node.js
+        if: ${{ inputs.force_day != '' || steps.sent-cache.outputs.cache-hit != 'true' }}
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Asenna nodemailer Gmail-lähetystä varten
+        if: ${{ inputs.force_day != '' || steps.sent-cache.outputs.cache-hit != 'true' }}
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
@@ -32,6 +59,7 @@ jobs:
           fi
 
       - name: Lähetä aamumuistutus
+        if: ${{ inputs.force_day != '' || steps.sent-cache.outputs.cache-hit != 'true' }}
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -41,4 +69,8 @@ jobs:
           REMINDER_FROM_EMAIL: ${{ secrets.REMINDER_FROM_EMAIL }}
           CALENDAR_URL: ${{ secrets.CALENDAR_URL }}
           FORCE_DAY: ${{ inputs.force_day }}
-        run: node scripts/send-reminder.mjs
+        run: |
+          node scripts/send-reminder.mjs
+          if [ -z "$FORCE_DAY" ]; then
+            date -u > .reminder-sent
+          fi

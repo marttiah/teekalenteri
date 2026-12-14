@@ -1,12 +1,8 @@
 name: Aamumuistutus sähköpostilla (1.–24.12.)
 
 on:
-  schedule:
-    # Vältetään ruuhkainen tasatunti 05:00 UTC (joka viivästyi GitHubissa jopa 9 h):
-    # 04:47 UTC = 06:47 Suomen aikaa (EET), ja varalaukaisu 05:19 UTC = 07:19 Suomen aikaa.
-    # Alla oleva päiväkohtainen välimuistilukko takaa, että viesti lähtee enintään kerran päivässä.
-    - cron: '47 4 1-24 12 *'
-    - cron: '19 5 1-24 12 *'
+  # Automaattinen 07:00 ajastus siirretty Google Apps Scriptiin (GitHubin cron viivästyi >14 h).
+  # Säilytetään vain manuaalinen käynnistys tarvittaessa.
   workflow_dispatch:
     inputs:
       force_day:
